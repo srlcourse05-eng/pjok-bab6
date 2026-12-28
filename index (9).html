@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f8f">
+<title>PJOK INTERAKTIF | Aktivitas Gerak Berirama Kelas 5</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--blue:#1d5fd1;--blue-d:#123f8f;--blue-l:#e6f0ff;--green:#14935a;--green-l:#e3f7ec;--org:#ff9f1c;--yel:#ffd23f;--red:#d63a3a;--red-l:#fdeaea;--ink:#17253d;--mut:#54637d;--line:#dbe4f2;--sh:0 8px 22px rgba(23,55,110,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.6;font-size:16.5px;overflow-x:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+svg{display:block;max-width:100%}
+h1,h2,h3,h4{line-height:1.25}
+h2{font-size:1.4rem;color:var(--blue-d);margin-bottom:10px}
+h3{font-size:1.14rem;color:var(--blue-d);margin:4px 0 8px}
+p{margin-bottom:10px}
+ul,ol{padding-left:22px;margin-bottom:10px}
+li{margin-bottom:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--blue-d);line-height:1.15;min-width:0}
+.logo{background:linear-gradient(140deg,#0c1d40,#173a7a);border-radius:14px;padding:5px 7px;flex:none;box-shadow:var(--sh)}
+.logo img{display:block;width:70px;height:auto}
+.brand small{display:block;font-weight:700;color:var(--mut);font-size:.72rem}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;background:var(--blue);color:#fff;min-height:46px;box-shadow:0 4px 0 var(--blue-d);transition:transform .12s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #0c6a40}
+.btn.org{background:var(--org);color:#3b2400;box-shadow:0 4px 0 #c97400}
+.btn.ghost{background:#fff;color:var(--blue-d);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{padding:7px 13px;min-height:40px;font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{justify-content:center;text-align:center}
+.between{justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;min-height:42px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:16px}
+.tag{display:inline-block;background:var(--yel);color:#4a3500;border-radius:999px;padding:3px 13px;font-weight:800;font-size:.8rem}
+.tip{background:var(--green-l);border-left:6px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0}
+.warn{background:#fff4df;border-left:6px solid var(--org);border-radius:12px;padding:12px 14px;margin:10px 0}
+.info{background:var(--blue-l);border-radius:12px;padding:12px 14px;margin:10px 0}
+/* cover */
+.cover{min-height:100vh;background:linear-gradient(180deg,#dcefff 0%,#eefaf2 60%,#fff 100%);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.cover-top{padding:14px;max-width:980px;width:100%;margin:0 auto;position:relative;z-index:2}
+.cover-main{flex:1;max-width:980px;margin:0 auto;padding:4px 16px 12px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center;width:100%;position:relative;z-index:2}
+.cover h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--blue-d);margin:12px 0}
+.cover .art{border-radius:26px;overflow:hidden;box-shadow:var(--sh);border:6px solid #fff;background:#fff;min-width:0}
+.cover .btn{font-size:1.15rem;padding:15px 34px}
+.maker{text-align:center;padding:14px;font-size:.9rem;color:var(--mut);position:relative;z-index:2}
+.maker b{display:block;color:var(--ink);font-size:1rem}
+.note{position:absolute;color:var(--blue);opacity:.18;animation:float 6s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+/* home */
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#4fd08c);transition:width .5s}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.meet{display:flex;flex-direction:column;margin:0}
+.meet .thumb{border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--blue-l)}
+.meet p{color:var(--mut);font-size:.95rem;flex:1}
+.done{color:var(--green);font-weight:800}
+/* sections */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.steps button{flex:none;border:0;background:var(--blue-l);color:var(--blue-d);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.86rem;min-height:40px}
+.steps button.on{background:var(--blue);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{border-radius:18px;overflow:hidden;background:#eaf4ff;border:1px solid var(--line)}
+.stage svg{width:100%;height:auto}
+.fig{margin:8px 0 12px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#eaf4ff}
+.fig svg{width:100%;height:auto}
+.fig figcaption{font-size:.86rem;text-align:center;padding:6px 8px;background:#fff;color:var(--mut)}
+.seq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.seq .fig{margin:0}
+.counts{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.counts span{flex:1;max-width:46px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--blue-l);font-weight:800;color:var(--blue-d);transition:.15s}
+.counts span.on{background:var(--org);color:#3b2400;transform:scale(1.18)}
+.desc{background:var(--blue-l);border-radius:14px;padding:12px 14px;min-height:92px;margin:10px 0}
+.desc b{color:var(--blue-d)}
+.opt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;margin-bottom:9px;min-height:50px}
+.opt b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue-l);display:grid;place-items:center;color:var(--blue-d)}
+.opt.sel{border-color:var(--blue);background:var(--blue-l)}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.no{border-color:var(--red);background:var(--red-l)}
+.opt:disabled{opacity:1;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}
+.dots span,.dots button{width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:800;border:0}
+.dots .cur{box-shadow:0 0 0 3px var(--org)}
+.dots .ok{background:var(--green);color:#fff}
+.dots .no{background:var(--red);color:#fff}
+.dots .fill{background:var(--blue);color:#fff}
+.score{font-size:4rem;font-weight:900;color:var(--blue);line-height:1}
+.input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+.sort{list-style:none;padding:0}
+.sort li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 8px;background:#fff;margin-bottom:8px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.sort li.drag{border-color:var(--org);box-shadow:var(--sh);background:#fffaf0}
+.sort li.ok{border-color:var(--green);background:var(--green-l)}
+.sort li.no{border-color:var(--red);background:var(--red-l)}
+.sort .nm{flex:1;font-weight:700;line-height:1.3;min-width:0}
+.sort .mini{width:58px;flex:none;pointer-events:none}
+.sort .ar{border:0;background:var(--blue-l);border-radius:8px;width:36px;height:36px;flex:none;touch-action:manipulation}
+.modal{position:fixed;inset:0;background:rgba(10,25,55,.55);display:grid;place-items:center;z-index:50;padding:18px}
+.modal .card{max-width:380px;margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+@media(max-width:720px){
+.cover-main{grid-template-columns:minmax(0,1fr);text-align:center}
+.grid2,.split{grid-template-columns:minmax(0,1fr)}
+body{font-size:16px}
+.card{padding:14px}
+.logo img{width:58px}
+}
+@media(prefers-reduced-motion:reduce){.fade,.note{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sk1" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe0c2"/><stop offset=".6" stop-color="#f4bd91"/><stop offset="1" stop-color="#d9935f"/></radialGradient>
+<radialGradient id="sk2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffd6b0"/><stop offset=".6" stop-color="#e8ab78"/><stop offset="1" stop-color="#c4804d"/></radialGradient>
+<radialGradient id="sk3" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e9b58a"/><stop offset=".6" stop-color="#c98a5c"/><stop offset="1" stop-color="#a0653c"/></radialGradient>
+<linearGradient id="sBlue" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#62a8ff"/><stop offset=".55" stop-color="#2a72e0"/><stop offset="1" stop-color="#1748a0"/></linearGradient>
+<linearGradient id="sGreen" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#57d695"/><stop offset=".55" stop-color="#1fa567"/><stop offset="1" stop-color="#0d6e43"/></linearGradient>
+<linearGradient id="sOrange" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ffc35c"/><stop offset=".55" stop-color="#f99015"/><stop offset="1" stop-color="#c2630a"/></linearGradient>
+<linearGradient id="sRed" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#ff8177"/><stop offset=".55" stop-color="#e2473f"/><stop offset="1" stop-color="#a62522"/></linearGradient>
+<linearGradient id="pNavy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a5486"/><stop offset="1" stop-color="#17284a"/></linearGradient>
+<linearGradient id="pTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7d8c"/><stop offset="1" stop-color="#12424d"/></linearGradient>
+<linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aab7cc"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#f1f8ff"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a566"/><stop offset="1" stop-color="#f2cf98"/></linearGradient>
+</defs></svg>
+<div id="app"></div>
+<noscript>Aktifkan JavaScript untuk membuka PJOK INTERAKTIF.</noscript>
+<script type="text/plain" id="logoSrc">data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADiCAMAAABUZ63tAAABgFBMVEWgoKBcXFyZmZnooaScpd3jXGPv19dUa9fR0NEoKCjeJi9PZ7GNjrRqamp2j9qamppdwerS0dIoIB7Jyck0WKbfO0ORyugUk9lDOzsqZNhiW1vme4KAe3vqvcEMLNDCwb5FQD6FgH4pJX5AP5CAf7S+wb4/P0V/fwB+fn5+gYRfgL2/f7+AgH6ZzJm/wb+/wcH/f38AAAD8/f0DounmISoaRLEhO+0cQcccPNMAnOcyKikxM4sgPdwYR54nKIX////o6OwPOq/P6PQlRNDY19eR1e8aNedvyOxLuugCAgLlGiN+fn614/PR1+3IyMsnrOa/v7+qqqo2sufIyMjjFR0kHBzZ8fgKPJam3fE5MzNLRkYULfVrevCyt9anp6e3t7e5t7eKh4fW1tZHR5QkSrNnhrl3d3eVp9ZNZ8+Omcxvhs5rZ2esuOm5xeg6Vs6Hh4dVVZy2traqqKgrROYyV69ZVlXd3d2Xl5eYlZVWVlZ5d3YXFRRmaKZ0d6+6urrEzOzlT8XSAAAAgHRSTlNjIKH////z/6Mb///9Uv8f/xH/cf//////////////////////rDAClVX/BGkF1pUCAP7///////////////8C/f/+//X///////8C///6/wQD/9D/////////////kLH+/9L///9P//////////9S/5P/////eXH/Lf/////L/6JtdtsAAC9USURBVHja7Z2JQxvHlu5LmLCY1cRx7Cw39868eW/m7RIWCAVHrVYjFi1sBiPZBokobGIJix4CYvjX36m1q7urFyEJxB3X3CFYlqXqX58+9Z1Tp6pQ+Em1pXDo1jCM/GY4HHpaPUdPqreJcMiIkHYbDi9/Bd0+zieMcySy2h/+H19Bt4sz0jDjnh780wiBI/kKuvUtEw5vElv+5vnzZ4T00FMi/WRAw9jXhfFq37x/u0BJawiM/Cvo1jYY+bY4Z2gLhHSkK5xIfAXdWr/Rf0vc83eE89u3778hpE+fjMxDT0U+bxPObxfevuWkycC49VRk3pMAPRLeIbLu2XPBGZPuYTIv8xV0a2XdswWJM/jp55T01ZMQH+hJhCmM81trW3jLZd6Lr6CbHwa5PX/z/q29cZl38gRkHnoyYYqTM7SnI6hRx4cpTD4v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</script>
+<script>
+"use strict";
+/* ====== MESIN KARAKTER SVG 3D ======
+   Koordinat: x = samping, y = tinggi, z = depan (menghadap penonton).
+   Sisi kanan tubuh karakter = x negatif. */
+const CH = {
+  budi:{skin:'sk1',shirt:'sBlue',pants:'pNavy',hair:'#2b1d17',type:'boy'},
+  sari:{skin:'sk2',shirt:'sGreen',pants:'pNavy',hair:'#3a2318',type:'tail'},
+  rani:{skin:'sk1',shirt:'sOrange',pants:'pTeal',hair:'#2456a8',type:'hijab'},
+  doni:{skin:'sk3',shirt:'sRed',pants:'pTeal',hair:'#1c1512',type:'boy'}
+};
+/* lengan: [keluar, naik, maju] diukur dari bahu */
+const A = {
+  down:[7,-50,3], waist:[-3,-33,7], front:[3,-2,50], back:[9,-40,-30],
+  side:[50,0,2], up:[11,49,4], cross:[-29,-6,37], crossLow:[-23,-30,31],
+  chest:[-8,-10,26], vee:[30,39,6], low:[31,-39,4]
+};
+function P(o){return Object.assign({rf:[-11,0,0],lf:[11,0,0],w:.5,dy:0,ra:A.down,la:A.down,lean:0},o||{});}
+
+const lerp=(a,b,t)=>a+(b-a)*t;
+const vl=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
+function slerpArm(a,b,t){
+  const la=Math.hypot(...a),lb=Math.hypot(...b);
+  const u=a.map(v=>v/la),v=b.map(x=>x/lb);
+  let d=Math.max(-1,Math.min(1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2]));
+  const th=Math.acos(d),l=lerp(la,lb,t);
+  if(th<.01||th>3.1) return vl(a,b,t);
+  const s=Math.sin(th),p=Math.sin((1-t)*th)/s,q=Math.sin(t*th)/s;
+  return u.map((x,i)=>(x*p+v[i]*q)*l);
+}
+function mix(a,b,t){
+  const arc=(p,q)=>{const m=vl(p,q,t); if(Math.hypot(q[0]-p[0],q[2]-p[2])>3) m[1]+=Math.sin(Math.PI*t)*8; return m;};
+  return {rf:arc(a.rf,b.rf),lf:arc(a.lf,b.lf),w:lerp(a.w,b.w,t),dy:lerp(a.dy,b.dy,t),
+    ra:slerpArm(a.ra,b.ra,t),la:slerpArm(a.la,b.la,t),lean:lerp(a.lean,b.lean,t)};
+}
+/* IK dua ruas: panjang tulang tetap sehingga anggota tubuh tidak pernah terlepas */
+function ik(root,target,l1,l2,pole){
+  const d=[target[0]-root[0],target[1]-root[1],target[2]-root[2]];
+  let len=Math.hypot(...d)||.001; const u=d.map(v=>v/len);
+  len=Math.min(l1+l2-.05,Math.max(Math.abs(l1-l2)+2,len));
+  const end=root.map((v,i)=>v+u[i]*len);
+  const a=(l1*l1-l2*l2+len*len)/(2*len), h=Math.sqrt(Math.max(0,l1*l1-a*a));
+  const dot=pole[0]*u[0]+pole[1]*u[1]+pole[2]*u[2];
+  let n=pole.map((v,i)=>v-dot*u[i]); const nl=Math.hypot(...n)||1; n=n.map(v=>v/nl);
+  return {mid:root.map((v,i)=>v+u[i]*a+n[i]*h),end};
+}
+function skeleton(p){
+  const px=lerp(p.rf[0],p.lf[0],p.w), pz=lerp(p.rf[2],p.lf[2],p.w);
+  let hy=86+p.dy;
+  [[p.rf,-9],[p.lf,9]].forEach(([f,off])=>{
+    if(f[1]<3){const h=Math.hypot(f[0]-(px+off),f[2]-pz); if(h<70) hy=Math.min(hy,7+f[1]+Math.sqrt(79.6*79.6-h*h));}
+  });
+  const sk={pelvis:[px,hy,pz]};
+  sk.chest=[px+p.lean*.55,hy+47,pz];
+  sk.head=[px+p.lean*.85,hy+76,pz+1];
+  [['r',-1,p.rf,p.ra],['l',1,p.lf,p.la]].forEach(([k,s,f,a])=>{
+    const hip=[px+s*8.5,hy,pz];
+    const leg=ik(hip,[f[0],7+f[1],f[2]],40,40,[s*.08,0,1]);
+    const sh=[sk.chest[0]+s*18,sk.chest[1]-3,pz];
+    const arm=ik(sh,[sh[0]+s*a[0],sh[1]+a[1],sh[2]+a[2]],27,25,[s*1,-.35,-.6]);
+    sk[k]={hip,knee:leg.mid,ankle:leg.end,sh,elbow:arm.mid,hand:arm.end};
+  });
+  return sk;
+}
+const R1=n=>Math.round(n*10)/10;
+function proj(v,view){
+  const c=Math.cos(view.yaw),s=Math.sin(view.yaw);
+  const x=v[0]+(view.ox||0), z=v[2]+(view.oz||0);
+  const X=x*c+z*s, Z=-x*s+z*c, k=view.scale*(1+Z/1100);
+  return {x:view.cx+X*k, y:view.floor-v[1]*k+Z*.3*view.scale, z:Z, k};
+}
+function capsule(a,ra,b,rb,fill,extra){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  ra*=a.k;rb*=b.k;
+  let out;
+  if(d<=Math.abs(ra-rb)+.3){const q=ra>rb?a:b,r=Math.max(ra,rb);out=`<circle cx="${R1(q.x)}" cy="${R1(q.y)}" r="${R1(r)}" fill="${fill}"/>`;}
+  else{
+    const th=Math.atan2(dy,dx),ph=Math.acos((ra-rb)/d);
+    const pt=(c,r,an)=>R1(c.x+r*Math.cos(an))+' '+R1(c.y+r*Math.sin(an));
+    const big1=ph<Math.PI/2?1:0, big2=ph<Math.PI/2?0:1;
+    out=`<path d="M${pt(a,ra,th+ph)}A${R1(ra)} ${R1(ra)} 0 ${big1} 1 ${pt(a,ra,th-ph)}L${pt(b,rb,th-ph)}A${R1(rb)} ${R1(rb)} 0 ${big2} 1 ${pt(b,rb,th+ph)}Z" fill="${fill}" stroke="rgba(20,20,45,.22)" stroke-width=".7"/>`;
+    out+=`<path d="M${R1(a.x-ra*.35)} ${R1(a.y)}L${R1(b.x-rb*.35)} ${R1(b.y)}" stroke="#fff" stroke-opacity=".2" stroke-width="${R1(Math.min(ra,rb)*.55)}" stroke-linecap="round" fill="none"/>`;
+  }
+  return out+(extra||'');
+}
+function drawHead(c,ch,view){
+  const x=c.x,y=c.y,R=20*c.k,s=Math.sin(view.yaw),co=Math.cos(view.yaw),sk=`url(#${ch.skin})`;
+  const F=n=>R1(n);
+  let h='';
+  if(ch.type==='tail') h+=`<ellipse cx="${F(x-s*R*1.05+co*R*.95)}" cy="${F(y+R*.35)}" rx="${F(R*.38)}" ry="${F(R*.75)}" fill="${ch.hair}" transform="rotate(${F(-22*co)} ${F(x-s*R*1.05+co*R*.95)} ${F(y+R*.35)})"/><circle cx="${F(x-s*R*.92+co*R*.8)}" cy="${F(y-R*.2)}" r="${F(R*.18)}" fill="#ff9f1c"/>`;
+  if(ch.type==='hijab'){
+    h+=`<path d="M${F(x-R*1.1)} ${F(y)}Q${F(x-R*1.4)} ${F(y+R*1.55)} ${F(x-R*.75)} ${F(y+R*1.7)}Q${F(x)} ${F(y+R*2)} ${F(x+R*.75)} ${F(y+R*1.7)}Q${F(x+R*1.4)} ${F(y+R*1.55)} ${F(x+R*1.1)} ${F(y)}Z" fill="${ch.hair}"/>`;
+    h+=`<circle cx="${F(x)}" cy="${F(y)}" r="${F(R*1.13)}" fill="${ch.hair}"/><circle cx="${F(x-R*.3)}" cy="${F(y-R*.45)}" r="${F(R*.6)}" fill="#fff" opacity=".12"/>`;
+  }else{
+    h+=`<circle cx="${F(x)}" cy="${F(y-R*.04)}" r="${F(R*1.07)}" fill="${ch.hair}"/>`;
+    [-1.55,1.55].forEach(a=>{const an=a+view.yaw; if(Math.cos(an)>-.25) h+=`<ellipse cx="${F(x+Math.sin(an)*R*.99)}" cy="${F(y+R*.14)}" rx="${F(R*.17)}" ry="${F(R*.23)}" fill="${sk}"/>`;});
+  }
+  if(co>-.35){
+    const fx=x+s*R*.27, rx=R*(.9-.17*Math.abs(s)), hj=ch.type==='hijab';
+    h+=`<ellipse cx="${F(fx)}" cy="${F(y+R*(hj?.1:.13))}" rx="${F(hj?rx*.9:rx)}" ry="${F(R*(hj?.82:.85))}" fill="${sk}"/>`;
+    if(ch.type==='boy') h+=`<path d="M${F(fx-rx*1.03)} ${F(y)}Q${F(fx-rx*.8)} ${F(y-R*1.02)} ${F(fx)} ${F(y-R*.94)}Q${F(fx+rx*.85)} ${F(y-R*.95)} ${F(fx+rx*1.03)} ${F(y)}Q${F(fx+rx*.55)} ${F(y-R*.55)} ${F(fx+rx*.15)} ${F(y-R*.43)}Q${F(fx+rx*.2)} ${F(y-R*.62)} ${F(fx+rx*.05)} ${F(y-R*.64)}Q${F(fx-rx*.4)} ${F(y-R*.3)} ${F(fx-rx*1.03)} ${F(y)}Z" fill="${ch.hair}"/>`;
+    if(ch.type==='tail') h+=`<path d="M${F(fx-rx*1.03)} ${F(y+R*.12)}Q${F(fx-rx*.95)} ${F(y-R)} ${F(fx)} ${F(y-R*.95)}Q${F(fx+rx*.95)} ${F(y-R)} ${F(fx+rx*1.03)} ${F(y+R*.12)}Q${F(fx+rx*.6)} ${F(y-R*.6)} ${F(fx-rx*.2)} ${F(y-R*.45)}Q${F(fx-rx*.7)} ${F(y-R*.3)} ${F(fx-rx*1.03)} ${F(y+R*.12)}Z" fill="${ch.hair}"/>`;
+    const on=(a,fn)=>{const an=a+view.yaw,q=Math.cos(an); if(q>.18) h+=fn(x+Math.sin(an)*R*.9,q);};
+    [-.4,.4].forEach(a=>on(a,(ex,q)=>`<ellipse cx="${F(ex)}" cy="${F(y+R*.08)}" rx="${F(R*.15*q)}" ry="${F(R*.19)}" fill="#fff"/><ellipse cx="${F(ex)}" cy="${F(y+R*.11)}" rx="${F(R*.105*q)}" ry="${F(R*.14)}" fill="#2a1a12"/><circle cx="${F(ex+R*.035)}" cy="${F(y+R*.05)}" r="${F(R*.045)}" fill="#fff"/><path d="M${F(ex-R*.14*q)} ${F(y-R*.2)}q${F(R*.14*q)} ${F(-R*.1)} ${F(R*.28*q)} 0" stroke="#3a2318" stroke-width="${F(R*.07)}" fill="none" stroke-linecap="round"/>`));
+    [-.66,.66].forEach(a=>on(a,(ex,q)=>`<ellipse cx="${F(ex)}" cy="${F(y+R*.38)}" rx="${F(R*.15*q)}" ry="${F(R*.09)}" fill="#ff7b7b" opacity=".4"/>`));
+    on(0,(ex,q)=>`<ellipse cx="${F(ex+s*R*.1)}" cy="${F(y+R*.3)}" rx="${F(R*.07)}" ry="${F(R*.055)}" fill="#c97b55" opacity=".75"/><path d="M${F(ex-R*.22*q)} ${F(y+R*.47)}Q${F(ex)} ${F(y+R*.75)} ${F(ex+R*.22*q)} ${F(y+R*.47)}Z" fill="#8f2f35"/>`);
+  }
+  return h;
+}
+function figure(p,ch,view){
+  const sk=skeleton(p),Q=v=>proj(v,view),parts=[];
+  const shoeLift=v=>[v[0],v[1]-3,v[2]+11];
+  const legs=['r','l'].map(k=>{
+    const L=sk[k],h=Q(L.hip),kn=Q(L.knee),an=Q(L.ankle),heel=Q([L.ankle[0],L.ankle[1]-3,L.ankle[2]-2]),toe=Q(shoeLift(L.ankle));
+    let s=capsule(h,9,kn,6.6,`url(#${ch.pants})`)+capsule(kn,6.6,an,4.8,`url(#${ch.pants})`);
+    s+=`<path d="M${R1(h.x)} ${R1(h.y)}L${R1(kn.x)} ${R1(kn.y)}L${R1(an.x)} ${R1(an.y)}" stroke="#fff" stroke-width="${R1(1.3*h.k)}" fill="none" opacity=".55"/>`;
+    s+=capsule(heel,5.6,toe,5,'url(#shoe)')+`<path d="M${R1(heel.x)} ${R1(heel.y+4*heel.k)}L${R1(toe.x)} ${R1(toe.y+3.6*toe.k)}" stroke="#d63a3a" stroke-width="${R1(2.2*toe.k)}" stroke-linecap="round"/>`;
+    return {z:an.z+kn.z,s};
+  }).sort((a,b)=>a.z-b.z);
+  const c=Math.abs(Math.cos(view.yaw)),s=Math.abs(Math.sin(view.yaw));
+  const T=Q([sk.chest[0],sk.chest[1],sk.chest[2]]),B=Q(sk.pelvis);
+  const wt=Math.hypot(20*c,12*s)*T.k,wb=Math.hypot(15*c,11*s)*B.k,f=R1;
+  let torso=`<path d="M${f(T.x-wt*.45)} ${f(T.y-5*T.k)}Q${f(T.x-wt*1.05)} ${f(T.y-3*T.k)} ${f(T.x-wt)} ${f(T.y+9*T.k)}L${f(B.x-wb)} ${f(B.y-2)}Q${f(B.x)} ${f(B.y+4*B.k)} ${f(B.x+wb)} ${f(B.y-2)}L${f(T.x+wt)} ${f(T.y+9*T.k)}Q${f(T.x+wt*1.05)} ${f(T.y-3*T.k)} ${f(T.x+wt*.45)} ${f(T.y-5*T.k)}Z" fill="url(#${ch.shirt})" stroke="rgba(20,20,45,.25)" stroke-width=".8"/>`;
+  torso+=`<path d="M${f(B.x-wb)} ${f(B.y-7*B.k)}Q${f(B.x)} ${f(B.y-3*B.k)} ${f(B.x+wb)} ${f(B.y-7*B.k)}L${f(B.x+wb*.98)} ${f(B.y+5*B.k)}Q${f(B.x)} ${f(B.y+13*B.k)} ${f(B.x-wb*.98)} ${f(B.y+5*B.k)}Z" fill="url(#${ch.pants})"/>`;
+  if(Math.cos(view.yaw)>.3){
+    const mx=(T.x+B.x)/2+Math.sin(view.yaw)*9*T.k;
+    torso+=`<path d="M${f(T.x-7*T.k*c)} ${f(T.y-5*T.k)}L${f(T.x+Math.sin(view.yaw)*5)} ${f(T.y+5*T.k)}L${f(T.x+7*T.k*c)} ${f(T.y-5*T.k)}" stroke="#fff" stroke-width="${f(2.6*T.k)}" fill="none"/><circle cx="${f(mx+6*T.k*c)}" cy="${f(T.y+15*T.k)}" r="${f(4.6*T.k)}" fill="#fff"/><text x="${f(mx+6*T.k*c)}" y="${f(T.y+17.5*T.k)}" font-size="${f(7*T.k)}" font-weight="800" text-anchor="middle" fill="#17253d">5</text>`;
+  }
+  const neck=capsule(Q([sk.chest[0],sk.chest[1]+1,sk.chest[2]]),5,Q([sk.head[0],sk.head[1]-15,sk.head[2]]),5,`url(#${ch.skin})`);
+  parts.push({z:B.z,s:neck+torso});
+  const H=Q(sk.head);
+  parts.push({z:B.z+2,s:drawHead(H,ch,view)});
+  ['r','l'].forEach(k=>{
+    const L=sk[k],a=Q(L.sh),e=Q(L.elbow),h=Q(L.hand),long=ch.type==='hijab',skin=`url(#${ch.skin})`,sh=`url(#${ch.shirt})`;
+    let g;
+    if(long) g=capsule(a,6.4,e,5,sh)+capsule(e,5,h,3.8,sh);
+    else g=capsule(a,5,e,4.3,skin)+capsule(e,4.3,h,3.3,skin)+capsule(a,6.8,{x:lerp(a.x,e.x,.55),y:lerp(a.y,e.y,.55),k:a.k},5.8,sh);
+    g+=`<circle cx="${R1(h.x)}" cy="${R1(h.y)}" r="${R1(5*h.k)}" fill="${skin}" stroke="rgba(20,20,45,.22)" stroke-width=".7"/>`;
+    const z=(e.z+h.z)/2;
+    parts.push({z:B.z+(z-B.z>-3?Math.max(z-B.z,4):z-B.z),s:g});
+  });
+  parts.sort((a,b)=>a.z-b.z);
+  const shadow=[p.rf,p.lf].map(ft=>{const q=Q([ft[0],0,ft[2]+4]);return `<ellipse cx="${R1(q.x)}" cy="${R1(q.y+2)}" rx="${R1(15*q.k)}" ry="${R1(5*q.k)}" fill="#0b2550" opacity="${ft[1]>3?.12:.25}"/>`;}).join('');
+  const b0=Q([sk.pelvis[0],0,sk.pelvis[2]]);
+  return `<ellipse cx="${R1(b0.x)}" cy="${R1(b0.y+2)}" rx="${R1(32*b0.k)}" ry="${R1(9*b0.k)}" fill="#0b2550" opacity=".13"/>`+shadow+legs.map(l=>l.s).join('')+parts.map(q=>q.s).join('');
+}
+/* Latar aula olahraga sekolah */
+function hall(W,H,floor){
+  const hz=floor-52; let s=`<rect width="${W}" height="${hz}" fill="url(#wall)"/>`;
+  const n=Math.max(3,Math.floor(W/110)),gap=W/n;
+  for(let i=0;i<n;i++){const x=i*gap+gap*.2,w=gap*.6,y=hz*.16,h=hz*.5;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="url(#glass)" stroke="#fff" stroke-width="5"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="#fff" stroke-width="2.5"/>`;}
+  const cols=['#ff9f1c','#1d5fd1','#14935a','#ffd23f'];
+  s+=`<path d="M0 6Q${W/2} 22 ${W} 6" stroke="#7b8db0" fill="none"/>`;
+  for(let i=1;i<14;i++){const x=W*i/14,y=6+32*(i/14)*(1-i/14);s+=`<path d="M${x-7} ${y}h14l-7 14z" fill="${cols[i%4]}"/>`;}
+  s+=`<rect y="${hz-12}" width="${W}" height="12" fill="#3f79c9"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#floor)"/>`;
+  for(let i=-6;i<=6;i++) s+=`<path d="M${W/2+i*W/14} ${hz}L${W/2+i*W/7} ${H}" stroke="#b9813f" stroke-opacity=".3"/>`;
+  s+=`<ellipse cx="${W/2}" cy="${floor+4}" rx="${W*.4}" ry="${(H-floor)*.75}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>`;
+  return s;
+}
+function floorArrow(a,b,view,color){
+  const side=a[0]+b[0]<0?-9:9;
+  const p=proj([a[0]+side,0,a[2]+16],view),q=proj([b[0]+side,0,b[2]+16],view);
+  const d=Math.hypot(b[0]-a[0],b[2]-a[2]); if(d<6) return '';
+  const t=Math.atan2(q.y-p.y,q.x-p.x),len=Math.hypot(q.x-p.x,q.y-p.y);
+  if(len<34){p.x=q.x-34*Math.cos(t);p.y=q.y-34*Math.sin(t);}
+  const h=(an)=>R1(q.x-11*Math.cos(t+an))+' '+R1(q.y-11*Math.sin(t+an));
+  return `<path d="M${R1(p.x)} ${R1(p.y+4)}L${R1(q.x)} ${R1(q.y+4)}" stroke="${color}" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round"/><path d="M${h(.55)}L${R1(q.x)} ${R1(q.y+4)}L${h(-.55)}" stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function scene(W,H,floor,figs,view,extra,plain){
+  const list=figs.map(f=>({f,v:Object.assign({},view,{cx:W/2,floor,ox:f.ox||0,oz:f.oz||0})}));
+  list.sort((a,b)=>proj([0,0,0],a.v).z-proj([0,0,0],b.v).z);
+  return (plain?'':hall(W,H,floor))+list.map(o=>figure(o.f.pose,CH[o.f.ch],o.v)).join('')+(extra||'');
+}
+const VIEW={depan:0,serong:.72,samping:1.5};
+/* gambar diam */
+function still(pose,ch,o){
+  o=o||{}; const view={yaw:o.yaw||0,scale:o.scale||1,cx:110,floor:212};
+  let ex=''; if(o.from){['rf','lf'].forEach(k=>ex+=floorArrow(o.from[k],pose[k],view,k==='rf'?'#e8590c':'#1d5fd1'));}
+  return `<svg viewBox="0 0 220 240" role="img" aria-label="${o.label||'Anak SD bergerak'}">${scene(220,240,212,[{pose,ch}],view,ex,o.plain)}</svg>`;
+}
+/* panggung animasi */
+class Stage{
+  constructor(el,o){
+    this.W=o.W||320;this.H=o.H||300;this.floor=o.floor||262;this.yaw=o.yaw||0;this.scale=o.scale||1.15;
+    this.figs=o.figs;this.arrows=null;this.raf=0;this.el=el;
+    el.innerHTML=`<svg viewBox="0 0 ${this.W} ${this.H}" role="img" aria-label="Simulasi gerakan"></svg>`;
+    this.svg=el.firstChild;this.draw();
+  }
+  draw(){
+    const view={yaw:this.yaw,scale:this.scale,cx:this.W/2,floor:this.floor};
+    let ex='';
+    if(this.arrows){['rf','lf'].forEach(k=>ex+=floorArrow(this.arrows.from[k],this.arrows.to[k],view,k==='rf'?'#e8590c':'#1d5fd1'));}
+    this.svg.innerHTML=scene(this.W,this.H,this.floor,this.figs,view,ex);
+  }
+  /* targets: satu pose, atau larik pose untuk tiap karakter */
+  to(targets,ms){
+    cancelAnimationFrame(this.raf);
+    const from=this.figs.map(f=>f.pose),to=this.figs.map((f,i)=>Array.isArray(targets)?targets[i]:targets);
+    const t0=performance.now();
+    const step=now=>{
+      let t=Math.min(1,Math.max(0,(now-t0)/ms)); const e=t*t*(3-2*t);
+      this.figs.forEach((f,i)=>f.pose=t<1?mix(from[i],to[i],e):to[i]);
+      this.draw(); if(t<1&&this.el.isConnected) this.raf=requestAnimationFrame(step);
+    };
+    this.raf=requestAnimationFrame(step);
+  }
+  pause(){cancelAnimationFrame(this.raf);}
+  setYaw(y){this.yaw=y;this.draw();}
+  stop(){cancelAnimationFrame(this.raf);}
+}
+
+/* ====== DATA GERAKAN ====== */
+const F=(x,z,y)=>[x,y||0,z];
+const hips={ra:A.waist,la:A.waist};
+/* langkah kaki */
+const STEPS={
+ looppas:{name:'Langkah Biasa (Looppas)',short:'Langkah biasa',ch:'budi',
+  def:'Berjalan maju dengan kedua kaki bergantian saling melewati, mengikuti irama.',
+  start:'Berdiri tegak, kedua kaki rapat, lengan di samping badan, pandangan ke depan.',
+  how:['Langkahkan kaki kanan ke depan, mendarat mulai dari tumit lalu seluruh telapak.','Langkahkan kaki kiri melewati kaki kanan.','Ayunkan lengan berlawanan dengan kaki yang maju.','Jaga lutut lentur (mengeper) mengikuti ketukan.'],
+  end:'Kedua kaki kembali rapat, badan tegak.',
+  wrong:['Badan membungkuk dan kepala menunduk.','Lutut kaku sehingga gerakan tersentak.','Lengan dan kaki yang sama maju bersamaan.'],
+  frames:[
+   {t:'Posisi awal',d:'Berdiri tegak. Kedua kaki rapat dan lengan rileks di samping badan.',p:P({rf:F(-10,-22),lf:F(10,-22)})},
+   {t:'Kaki kanan melangkah',d:'Kaki kanan maju. Tangan kiri berayun ke depan.',p:P({rf:F(-10,2),lf:F(10,-22),ra:[9,-44,-22],la:[6,-38,32]})},
+   {t:'Kaki kiri melewati',d:'Kaki kiri maju melewati kaki kanan. Tangan kanan berayun ke depan.',p:P({rf:F(-10,2),lf:F(10,26),la:[9,-44,-22],ra:[6,-38,32]})},
+   {t:'Posisi akhir',d:'Kaki kanan menyusul. Kedua kaki rapat dan badan tegak.',p:P({rf:F(-10,26),lf:F(10,26)})}]},
+ bijtrekpas:{name:'Langkah Rapat (Bijtrekpas)',short:'Langkah rapat',ch:'sari',
+  def:'Satu kaki melangkah, lalu kaki yang lain menyusul sampai merapat. Kaki penyusul tidak melewati.',
+  start:'Berdiri tegak, kaki rapat, kedua tangan di pinggang.',
+  how:['Langkahkan kaki kanan ke depan.','Susulkan kaki kiri sampai sejajar dan rapat dengan kaki kanan.','Mengeper sedikit pada kedua lutut.','Ulangi mengikuti hitungan.'],
+  end:'Kaki rapat, badan tegak, tangan tetap di pinggang.',
+  wrong:['Kaki penyusul melewati kaki depan.','Kaki penyusul diseret terlalu keras.','Pandangan terus ke arah kaki.'],
+  frames:[
+   {t:'Posisi awal',d:'Berdiri tegak, kaki rapat, tangan di pinggang.',p:P({rf:F(-10,-18),lf:F(10,-18),...hips})},
+   {t:'Kaki kanan melangkah',d:'Kaki kanan maju satu langkah.',p:P({rf:F(-10,6),lf:F(10,-18),...hips})},
+   {t:'Kaki kiri menyusul',d:'Kaki kiri disusulkan sampai rapat. Tidak boleh melewati kaki kanan.',p:P({rf:F(-10,6),lf:F(10,6),dy:-4,...hips})},
+   {t:'Posisi akhir',d:'Luruskan badan. Siap mengulang dari kaki yang sama.',p:P({rf:F(-10,6),lf:F(10,6),...hips})}]},
+ balanspas:{name:'Langkah Keseimbangan (Balanspas)',short:'Langkah keseimbangan',ch:'rani',
+  def:'Melangkah ke samping, kaki lain menyusul ke belakang sambil berjinjit, lalu berat badan kembali ke kaki pertama.',
+  start:'Berdiri tegak, kaki rapat, tangan di pinggang.',
+  how:['Langkahkan kaki kanan ke samping kanan, pindahkan berat badan.','Letakkan ujung kaki kiri di belakang kaki kanan (jinjit).','Kembalikan berat badan ke kaki kanan sambil mengeper.','Lakukan ke arah kiri secara bergantian.'],
+  end:'Kembali berdiri tegak dengan kaki rapat.',
+  wrong:['Badan terlalu miring sampai hampir jatuh.','Kaki belakang menginjak penuh sehingga berat badan terbagi.','Gerakan terburu-buru, tidak mengikuti irama.'],
+  frames:[
+   {t:'Posisi awal',d:'Berdiri tegak, kaki rapat, tangan di pinggang.',p:P({...hips})},
+   {t:'Melangkah ke samping',d:'Kaki kanan melangkah ke samping. Berat badan pindah ke kanan.',p:P({rf:F(-32,0),lf:F(11,0),w:.18,dy:-4,...hips})},
+   {t:'Kaki kiri ke belakang, jinjit',d:'Ujung kaki kiri menyentuh lantai di belakang kaki kanan.',p:P({rf:F(-32,0),lf:F(-21,-15,4),w:.12,dy:-7,lean:-4,...hips})},
+   {t:'Jaga keseimbangan',d:'Berat badan tetap di kaki kanan, angkat sedikit tumit kaki kiri.',p:P({rf:F(-32,0),lf:F(-19,-18,11),w:.04,dy:-1,lean:-2,...hips})}]}
+};
+/* ayunan lengan */
+const bend={dy:-6};
+const ARMS={
+ satu:{name:'Ayunan Satu Lengan',ch:'budi',
+  def:'Hanya satu lengan yang berayun, lengan lain diam di pinggang.',
+  start:'Berdiri tegak, kaki dibuka sedikit, tangan kiri di pinggang, tangan kanan di samping badan.',
+  how:['Ayunkan lengan kanan ke depan setinggi bahu.','Ayunkan ke belakang sambil lutut mengeper.','Ayunkan ke samping kanan setinggi bahu.','Ganti dengan lengan kiri.'],
+  end:'Lengan kembali ke samping badan.',
+  wrong:['Siku ditekuk kaku.','Badan ikut berputar terlalu jauh.','Ayunan disentak, tidak halus.'],
+  frames:[
+   {t:'Posisi awal',d:'Tangan kiri di pinggang, tangan kanan di samping badan.',p:P({rf:F(-15,0),lf:F(15,0),la:A.waist})},
+   {t:'Ayun ke depan',d:'Lengan kanan diayun lurus ke depan setinggi bahu.',p:P({rf:F(-15,0),lf:F(15,0),la:A.waist,ra:A.front})},
+   {t:'Ayun ke belakang',d:'Lengan kanan diayun ke belakang, lutut mengeper.',p:P({rf:F(-15,0),lf:F(15,0),la:A.waist,ra:A.back,...bend})},
+   {t:'Ayun ke samping',d:'Lengan kanan diayun ke samping setinggi bahu.',p:P({rf:F(-15,0),lf:F(15,0),la:A.waist,ra:A.side})},
+   {t:'Posisi akhir',d:'Lengan turun kembali ke samping badan.',p:P({rf:F(-15,0),lf:F(15,0),la:A.waist})}]},
+ dua:{name:'Ayunan Dua Lengan',ch:'sari',
+  def:'Kedua lengan berayun bersamaan ke arah yang sama atau berlawanan.',
+  start:'Berdiri tegak, kaki dibuka sedikit, kedua lengan di samping badan.',
+  how:['Ayunkan kedua lengan ke depan setinggi bahu.','Teruskan ke atas, telapak saling berhadapan.','Rentangkan ke samping setinggi bahu.','Turunkan perlahan sambil mengeper.'],
+  end:'Kedua lengan kembali di samping badan.',
+  wrong:['Tinggi lengan kanan dan kiri tidak sama.','Bahu diangkat dan tegang.','Lutut terkunci saat lengan turun.'],
+  frames:[
+   {t:'Posisi awal',d:'Kedua lengan rileks di samping badan.',p:P({rf:F(-15,0),lf:F(15,0)})},
+   {t:'Ayun ke depan',d:'Kedua lengan diayun ke depan setinggi bahu.',p:P({rf:F(-15,0),lf:F(15,0),ra:A.front,la:A.front,...bend})},
+   {t:'Ayun ke atas',d:'Kedua lengan naik lurus di atas kepala.',p:P({rf:F(-15,0),lf:F(15,0),ra:A.up,la:A.up})},
+   {t:'Rentang ke samping',d:'Kedua lengan direntangkan setinggi bahu.',p:P({rf:F(-15,0),lf:F(15,0),ra:A.side,la:A.side})},
+   {t:'Posisi akhir',d:'Kedua lengan turun perlahan.',p:P({rf:F(-15,0),lf:F(15,0),dy:-3})}]},
+ silang:{name:'Ayunan Lengan Silang',ch:'rani',
+  def:'Kedua lengan berayun hingga menyilang di depan badan, lalu membuka kembali.',
+  start:'Berdiri tegak, kaki dibuka selebar bahu, lengan di samping badan.',
+  how:['Rentangkan kedua lengan ke samping.','Ayunkan ke depan sampai menyilang di depan dada.','Buka lagi ke samping.','Silangkan di depan bawah, lalu turunkan.'],
+  end:'Lengan kembali di samping badan.',
+  wrong:['Lengan saling berbenturan karena ayunan terlalu keras.','Badan membungkuk saat menyilang.','Arah lengan atas dan bawah tertukar tanpa hitungan.'],
+  frames:[
+   {t:'Posisi awal',d:'Lengan di samping badan, kaki selebar bahu.',p:P({rf:F(-17,0),lf:F(17,0)})},
+   {t:'Buka ke samping',d:'Kedua lengan direntangkan setinggi bahu.',p:P({rf:F(-17,0),lf:F(17,0),ra:A.side,la:A.side})},
+   {t:'Silang di depan dada',d:'Kedua lengan menyilang di depan dada, lutut mengeper.',p:P({rf:F(-17,0),lf:F(17,0),ra:A.cross,la:[-27,-14,30],...bend})},
+   {t:'Buka kembali',d:'Lengan membuka lagi ke samping.',p:P({rf:F(-17,0),lf:F(17,0),ra:A.side,la:A.side})},
+   {t:'Silang di bawah',d:'Lengan menyilang di depan bawah sebelum kembali ke posisi awal.',p:P({rf:F(-17,0),lf:F(17,0),ra:A.crossLow,la:[-19,-37,27],...bend})}]}
+};
+/* kombinasi 8 hitungan: tiap elemen [pose, keterangan] */
+function walk8(a1,a2){
+  const z=[-24,-8,8,24,8,-8,-24,-24],out=[];
+  let r=-24,l=-24;
+  const seq=[[-6,-24],[-6,10],[24,10],[24,24],[4,24],[4,-14],[-24,-14],[-24,-24]];
+  const txt=['Kanan maju','Kiri maju','Kanan maju','Kiri merapat','Kanan mundur','Kiri mundur','Kanan mundur','Kiri merapat'];
+  seq.forEach((s,i)=>out.push([P({rf:F(-11,s[0]),lf:F(11,s[1]),ra:i%2?a2:a1,la:i%2?a1:a2,dy:i%2?0:-3}),txt[i]+', lengan berayun bergantian']));
+  return out;
+}
+function close8(a1,a2){
+  const s=[[[-28,0],[11,0],'Kanan melangkah ke kanan'],[[-28,0],[-7,0],'Kiri merapat'],[[-46,0],[-7,0],'Kanan melangkah ke kanan'],[[-46,0],[-25,0],'Kiri merapat'],
+           [[-46,0],[-7,0],'Kiri melangkah ke kiri'],[[-28,0],[-7,0],'Kanan merapat'],[[-28,0],[11,0],'Kiri melangkah ke kiri'],[[-11,0],[11,0],'Kanan merapat']];
+  return s.map((q,i)=>[P({rf:F(q[0][0],q[0][1]),lf:F(q[1][0],q[1][1]),ra:i%2?a2:a1,la:i%2?a2:a1,dy:i%2?-5:0}),q[2]+(i%2?', lengan turun/kembali':', lengan terayun')]);
+}
+function bal8(){
+  const R=STEPS.balanspas.frames, mir=p=>P({rf:[-p.lf[0],p.lf[1],p.lf[2]],lf:[-p.rf[0],p.rf[1],p.rf[2]],w:1-p.w,dy:p.dy,lean:-p.lean});
+  const arm=(p,a,b)=>Object.assign({},p,{ra:a,la:b||a});
+  const r=[arm(R[1].p,A.side),arm(R[2].p,A.cross,[-27,-14,30]),arm(R[3].p,A.side),arm(P(),A.down)];
+  const tr=['Kanan ke samping, lengan membuka','Kiri jinjit di belakang, lengan silang','Jaga seimbang, lengan membuka','Kaki rapat, lengan turun'];
+  const tl=['Kiri ke samping, lengan membuka','Kanan jinjit di belakang, lengan silang','Jaga seimbang, lengan membuka','Kaki rapat, lengan turun'];
+  return r.map((p,i)=>[p,tr[i]]).concat([arm(mir(R[1].p),A.side),arm(mir(R[2].p),A.cross,[-27,-14,30]),arm(mir(R[3].p),A.side),arm(P(),A.down)].map((p,i)=>[p,tl[i]]));
+}
+const COMBOS=[
+ {name:'A: Langkah biasa + ayunan bergantian',ch:'budi',yaw:.8,frames:walk8([5,-32,38],[9,-42,-24])},
+ {name:'B: Langkah rapat + ayunan dua lengan',ch:'sari',yaw:0,frames:close8(A.up,A.down)},
+ {name:'C: Langkah keseimbangan + ayunan silang',ch:'rani',yaw:.35,frames:bal8()}
+];
+/* rangkaian kelompok, masing-masing 8 hitungan */
+const rep=(fr,n)=>Array.from({length:8},(_,i)=>fr[n[i]]);
+const fp=o=>o.frames.map(f=>f.p);
+const open8=[P(),P({ra:A.chest,la:A.chest,dy:-5}),P({ra:A.side,la:A.side}),P({ra:A.vee,la:A.vee}),P({ra:A.side,la:A.side,dy:-5}),P({ra:A.chest,la:A.chest}),P({ra:A.front,la:A.front,dy:-5}),P()];
+const close=[P({ra:A.front,la:A.front}),P({ra:A.up,la:A.up}),P({ra:A.side,la:A.side,dy:-5}),P({ra:A.low,la:A.low}),P({ra:A.up,la:A.up}),P({ra:A.chest,la:A.chest,dy:-6}),P({ra:A.chest,la:A.chest}),P()];
+const ROUTINE=[
+ {id:'buka',name:'Gerakan pembuka',d:'Lengan ke dada, ke samping, lalu ke atas untuk memulai dengan kompak.',f:open8},
+ {id:'biasa',name:'Langkah biasa',d:'Tiga langkah maju lalu rapat, dilanjutkan mundur.',f:walk8([5,-32,38],[9,-42,-24]).map(x=>x[0])},
+ {id:'rapat',name:'Langkah rapat',d:'Melangkah ke samping, kaki lain menyusul merapat.',f:close8(A.waist,A.waist).map(x=>x[0])},
+ {id:'seimbang',name:'Langkah keseimbangan',d:'Balanspas ke kanan dan ke kiri.',f:bal8().map(x=>Object.assign({},x[0],{ra:A.waist,la:A.waist}))},
+ {id:'satu',name:'Ayunan satu lengan',d:'Lengan kanan diayun ke depan, belakang, lalu samping.',f:rep(fp(ARMS.satu),[1,2,1,2,3,0,3,4])},
+ {id:'dua',name:'Ayunan dua lengan',d:'Kedua lengan ke depan, atas, dan samping.',f:rep(fp(ARMS.dua),[1,2,3,4,1,2,3,4])},
+ {id:'silang',name:'Ayunan silang',d:'Lengan membuka dan menyilang di depan badan.',f:rep(fp(ARMS.silang),[1,2,3,4,1,2,3,0])},
+ {id:'tutup',name:'Gerakan penutup',d:'Pendinginan: tarik napas, lengan naik lalu turun perlahan.',f:close}
+];
+
+/* ====== MATERI ====== */
+const SECT=['Pengetahuan Awal','Tujuan','Materi','Amati Gerakan','Simulasi','Latihan','Rangkuman'];
+const MEET=[
+{title:'Mengenal Konsep Gerak Berirama dan Variasi Pola Gerak Langkah Kaki',desc:'Kenali arti gerak berirama dan tiga pola langkah kaki.',
+ thumb:()=>still(STEPS.balanspas.frames[2].p,'rani',{yaw:.3}),
+ goals:['Menjelaskan pengertian, ciri, dan unsur gerak berirama.','Menyebutkan manfaat dan persiapan sebelum bergerak.','Mempraktikkan langkah biasa, rapat, dan keseimbangan dengan urutan yang benar.','Memilih pola langkah yang sesuai dengan situasi.'],
+ pre:[
+ {q:'Saat mendengar musik, kakimu kadang ikut bergerak teratur. Menurutmu, apa yang membuat gerakan terasa teratur?',o:['Ada ketukan yang berulang','Musiknya sangat keras','Kaki bergerak sesuka hati'],r:['Kamu memperhatikan ketukan. Coba nanti amati: apakah langkahmu jatuh tepat pada setiap ketukan?','Coba bandingkan: musik pelan pun tetap bisa membuatmu bergerak teratur. Apa yang tetap ada pada musik itu?','Kalau sesuka hati, apakah temanmu bisa mengikuti dengan sama? Perhatikan apa yang berulang pada musik.']},
+ {q:'Andi berjalan biasa, sedangkan Bela melangkah lalu selalu merapatkan kakinya. Apa perbedaan yang paling terlihat?',o:['Kaki Bela tidak melewati kaki depan','Warna sepatu mereka','Tidak ada perbedaan'],r:['Pengamatan yang teliti. Di materi nanti kamu akan tahu nama pola itu.','Coba alihkan pandangan ke posisi kaki setelah melangkah, bukan sepatunya.','Peragakan pelan-pelan di tempat, lalu lihat di mana kaki belakang berhenti.']},
+ {q:'Kamu diminta berdiri dengan satu kaki sambil musik diputar. Apa yang kira-kira membantu agar tidak jatuh?',o:['Badan tegak dan pandangan ke depan','Menutup mata','Bergerak secepat mungkin'],r:['Perkiraan yang bagus. Coba juga amati apa yang dilakukan lututmu.','Coba bandingkan dengan hati-hati: berdiri dengan mata terbuka atau tertutup, mana yang lebih goyah?','Saat bergerak sangat cepat, apakah tubuh sempat menyesuaikan? Pikirkan lagi ya.']}],
+ sum:['Gerak berirama adalah gerak tubuh yang mengikuti ketukan atau musik.','Unsurnya: irama, kelentukan, kontinuitas, koordinasi, dan keseimbangan.','Langkah biasa: kaki bergantian saling melewati.','Langkah rapat: kaki penyusul merapat, tidak melewati.','Langkah keseimbangan: melangkah ke samping, kaki lain jinjit di belakang.','Selalu lakukan pemanasan sebelum bergerak.']},
+{title:'Variasi Pola Gerak Ayunan Lengan dalam Gerak Berirama',desc:'Berlatih ayunan satu lengan, dua lengan, dan silang.',
+ thumb:()=>still(ARMS.dua.frames[3].p,'sari'),
+ goals:['Menjelaskan pengertian dan fungsi ayunan lengan.','Mempraktikkan ayunan satu lengan, dua lengan, dan silang.','Menunjukkan posisi awal dan akhir setiap ayunan.','Menemukan dan memperbaiki kesalahan gerakan.'],
+ pre:[
+ {q:'Coba bayangkan berjalan cepat dengan kedua tangan menempel kaku di badan. Apa yang mungkin kamu rasakan?',o:['Badan lebih sulit seimbang','Sama saja seperti biasa','Kaki berhenti bergerak'],r:['Perkiraan menarik. Coba buktikan dengan berjalan 5 langkah, dengan dan tanpa ayunan.','Buktikan sendiri: jalan 5 langkah dengan tangan kaku, lalu 5 langkah dengan tangan bebas.','Kaki tetap bisa bergerak. Coba perhatikan rasa di bahu dan badanmu.']},
+ {q:'Dua penari mengayunkan lengan. Penari A patah-patah, penari B mengalir. Apa yang mungkin berbeda?',o:['Penari B mengeper dan bahunya rileks','Penari B memakai baju baru','Penari A lebih tinggi'],r:['Kamu mengamati tubuh, bukan penampilan. Nanti cek apakah lutut juga berperan.','Coba amati bagian tubuhnya: bahu, siku, dan lutut.','Tinggi badan tidak menentukan kehalusan. Bagian tubuh mana yang bisa kaku?']},
+ {q:'Saat kelas berbaris rapat, temanmu ingin merentangkan lengan. Apa yang sebaiknya diperhatikan dulu?',o:['Jarak dengan teman di samping','Seberapa cepat ayunannya','Siapa yang paling keras'],r:['Keselamatan nomor satu. Kira-kira berapa jarak yang aman?','Kecepatan penting, tetapi apa yang terjadi kalau jaraknya terlalu dekat?','Pikirkan apa yang bisa tersentuh ketika lengan terbuka lebar.']}],
+ sum:['Ayunan lengan adalah gerakan lengan berpindah dengan sendi bahu sebagai pusat.','Fungsinya menjaga keseimbangan, koordinasi, dan keindahan gerak.','Ada ayunan satu lengan, dua lengan, dan silang.','Lengan rileks, lutut mengeper, gerakan mengalir.','Beri jarak aman dengan teman.']},
+{title:'Kombinasi Pola Gerak Langkah Kaki dan Ayunan Lengan Mengikuti Ketukan/Irama Musik',desc:'Gabungkan kaki dan lengan dalam hitungan 1 sampai 8.',
+ thumb:()=>still(COMBOS[1].frames[2][0],'budi'),
+ goals:['Menjelaskan arti kombinasi gerak dan koordinasi.','Menghitung gerakan 1 sampai 8 dengan tetap.','Menggabungkan langkah kaki dan ayunan lengan.','Menyesuaikan gerakan dengan tempo lambat, sedang, dan cepat.'],
+ pre:[
+ {q:'Kamu bisa melangkah dengan lancar, tetapi bingung saat lengan ikut diayun. Menurutmu, cara apa yang bisa membantu?',o:['Latih kaki dan lengan terpisah, lalu gabungkan pelan','Langsung dengan musik cepat','Hanya melihat teman tanpa mencoba'],r:['Strategi bertahap. Coba rasakan bagian mana yang paling sulit saat digabungkan.','Coba pikirkan: apakah otakmu sempat mengatur dua gerakan sekaligus jika sangat cepat?','Mengamati itu membantu. Apa yang perlu dilakukan setelah mengamati?']},
+ {q:'Lagu pertama lambat, lagu kedua cepat. Apa yang berubah pada gerakanmu jika tetap ingin sesuai irama?',o:['Jarak waktu antar gerakan','Urutan gerakan harus diganti semua','Tidak ada yang berubah'],r:['Kamu membandingkan waktu antar ketukan. Buktikan di Studio Kombinasi.','Apakah urutan yang sama bisa dimainkan lebih cepat? Coba uji di simulasi.','Coba tepuk tangan lambat lalu cepat. Apa bedanya?']},
+ {q:'Dalam hitungan 1 sampai 8, temanmu selalu selesai pada hitungan 6. Apa yang mungkin terjadi?',o:['Gerakannya mendahului ketukan','Hitungannya terlalu panjang','Musiknya berhenti'],r:['Perkiraan yang masuk akal. Bagaimana cara membantunya kembali tepat?','Hitungan 8 sama untuk semua anggota. Coba perhatikan kecepatan geraknya.','Teman lain masih bergerak sampai 8. Jadi, apa yang berbeda pada temanmu?']}],
+ sum:['Kombinasi gerak menggabungkan langkah kaki dan ayunan lengan.','Gunakan hitungan 1 sampai 8 dengan jarak waktu tetap.','Mulai dari tempo lambat sebelum cepat.','Jaga pandangan, lutut lentur, dan konsentrasi.','Jika tertinggal, masuk lagi pada hitungan 1 berikutnya.']},
+{title:'Praktik Rangkaian Senam Irama Berkelompok dan Asesmen Sumatif',desc:'Susun rangkaian, atur formasi, dan bergerak kompak.',
+ thumb:()=>`<svg viewBox="0 0 220 240" role="img" aria-label="Kelompok senam irama">${scene(220,240,206,[{pose:ROUTINE[0].f[3],ch:'budi',ox:-55,oz:-20},{pose:ROUTINE[0].f[3],ch:'rani',ox:55,oz:-20},{pose:ROUTINE[0].f[3],ch:'sari',oz:18}],{yaw:0,scale:.72})}</svg>`,
+ goals:['Menjelaskan rangkaian senam irama berkelompok.','Menentukan formasi dan menyusun urutan gerakan.','Bergerak kompak serta bekerja sama dengan teman.','Menilai hasil praktik dengan santun.'],
+ pre:[
+ {q:'Empat teman hafal gerakan, tetapi penampilannya tetap tidak seragam. Apa yang mungkin belum disepakati?',o:['Hitungan, arah, dan aba-aba mulai','Warna botol minum','Siapa yang paling hebat'],r:['Kamu memikirkan kesepakatan kelompok. Mana yang paling penting menurutmu?','Cari hal yang berpengaruh langsung pada gerakan.','Kekompakan bukan soal satu orang. Apa yang harus sama di antara mereka?']},
+ {q:'Ruang latihan sempit dan ada kursi di pinggir. Apa yang sebaiknya dilakukan kelompokmu lebih dulu?',o:['Merapikan area dan mengatur jarak','Langsung memutar musik','Mengurangi pemanasan'],r:['Langkah aman. Berapa jarak yang cukup jika lengan direntangkan?','Bayangkan lengan atau kaki mengenai kursi. Apa yang perlu dicek dulu?','Pemanasan justru melindungi tubuh. Pikirkan risiko di sekitar.']},
+ {q:'Satu anggota sering tertinggal. Sikap mana yang membuat kelompok lebih baik?',o:['Melatih bersama dengan tempo lambat','Menertawakannya','Meninggalkannya di belakang formasi'],r:['Kamu memilih bekerja sama. Peran apa yang bisa kamu ambil untuk membantunya?','Bagaimana perasaanmu jika ditertawakan? Apakah itu membantu gerakannya?','Apakah pindah tempat membuatnya lebih bisa? Cari cara yang membantunya belajar.']}],
+ sum:['Rangkaian senam irama: pembuka, inti, dan penutup.','Kompak butuh hitungan, arah, dan aba-aba yang sama.','Formasi bisa berbaris, segi empat, atau huruf V.','Lakukan pemanasan dan pendinginan.','Saling membantu dan memberi saran dengan santun.']}
+];
+const fig=(svg,cap)=>`<figure class="fig" style="max-width:360px;margin-inline:auto">${svg}<figcaption>${cap}</figcaption></figure>`;
+const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function moveCard(m,yaw){
+  const seq=m.frames.slice(0,4).map((f,i)=>`<figure class="fig">${still(f.p,m.ch,{yaw,from:i?m.frames[i-1].p:null,label:f.t})}<figcaption>${i+1}. ${f.t}</figcaption></figure>`).join('');
+  return card(m.name,`<p><b>Pengertian:</b> ${m.def}</p><p><b>Posisi awal:</b> ${m.start}</p><p><b>Tahapan:</b></p>${ol(m.how)}<div class="seq">${seq}</div><p style="margin-top:10px"><b>Posisi akhir:</b> ${m.end}</p><div class="warn"><b>Hindari:</b>${ul(m.wrong)}</div>`);
+}
+const MATERI=[
+()=>card('Apa itu aktivitas gerak berirama?',`<p><b>Aktivitas gerak berirama</b> adalah gerak tubuh yang dilakukan mengikuti <b>ketukan, hitungan, atau musik</b>. Contohnya senam pagi di sekolah.</p>${fig(still(ARMS.dua.frames[2].p,'budi'),'Mengayun lengan mengikuti hitungan')}<h3>Ciri-ciri gerak berirama</h3>${ul(['Mengikuti irama atau hitungan.','Gerakannya teratur dan berulang.','Gerakan tersambung, tidak terputus-putus.','Kaki, lengan, dan badan bekerja bersama.'])}`)
++card('Unsur-unsur gerak berirama',`<div class="info"><b>1. Irama</b><br>Ketukan yang teratur. Contoh: hitungan 1, 2, 3, 4.</div><div class="info"><b>2. Kelentukan</b><br>Tubuh dan sendi bergerak luwes, tidak kaku.</div><div class="info"><b>3. Kontinuitas gerakan</b><br>Gerakan mengalir dan bersambung tanpa jeda yang tidak perlu.</div><div class="info"><b>4. Koordinasi gerak</b><br>Kaki, lengan, mata, dan telinga bekerja serasi.</div><div class="info"><b>5. Keseimbangan</b><br>Mampu menjaga tubuh tetap stabil, tidak mudah jatuh.</div>`)
++card('Manfaat dan persiapan',`<h3>Manfaat</h3>${ul(['Melatih koordinasi dan keseimbangan.','Menjaga tubuh tetap bugar dan lentur.','Melatih konsentrasi dan percaya diri.','Membiasakan bekerja sama.'])}<h3>Persiapan</h3>${ul(['Pakai baju olahraga dan sepatu yang nyaman, ikat talinya.','Cek lantai: rata, kering, tidak ada benda berserakan.','Jaga jarak sekitar dua lengan dengan teman.','Lakukan pemanasan 5–10 menit.','Siapkan air minum. Beri tahu guru jika merasa sakit.'])}<div class="tip"><b>Tips:</b> Hitung dengan suara pelan agar kakimu tepat pada irama.</div>`)
++Object.values(STEPS).map(m=>moveCard(m,.72)).join(''),
+()=>card('Mengenal ayunan lengan',`<p><b>Ayunan lengan</b> adalah gerakan memindahkan lengan ke depan, belakang, samping, atau atas dengan <b>bahu sebagai pusat gerak</b>.</p><h3>Fungsinya</h3>${ul(['Membantu menjaga keseimbangan.','Membuat gerakan lebih indah dan serasi.','Menandai irama sehingga langkah lebih tepat.','Melatih kelentukan sendi bahu.'])}<h3>Hubungan dengan koordinasi tubuh</h3><p>Saat lengan berayun, otak mengatur bahu, badan, lutut, dan kaki agar bergerak bersama. Contoh sehari-hari: ketika berjalan, tangan kanan maju saat kaki kiri melangkah.</p><div class="tip"><b>Tips:</b> Rilekskan bahu dan biarkan lutut mengeper.</div>`)
++Object.values(ARMS).map(m=>moveCard(m,m===ARMS.silang?0:.72)).join(''),
+()=>card('Kombinasi gerak dan koordinasi',`<p><b>Kombinasi gerak</b> adalah gabungan dua gerakan atau lebih yang dilakukan bersama, misalnya melangkah sambil mengayun lengan.</p><p><b>Koordinasi</b> penting agar kaki dan lengan tidak saling mendahului, tubuh tetap seimbang, dan gerakan enak dilihat.</p>${fig(still(COMBOS[1].frames[0][0],'sari'),'Langkah ke samping sambil mengangkat kedua lengan')}`)
++card('Ketukan dan hitungan 1–8',`<p><b>Ketukan</b> adalah denyut irama yang berulang dengan jarak waktu sama. Dalam senam, ketukan sering dihitung 1 sampai 8, lalu diulang.</p><div class="counts">${[1,2,3,4,5,6,7,8].map(n=>`<span>${n}</span>`).join('')}</div>${ul(['Hitungan 1–4: gerak ke satu arah.','Hitungan 5–8: kembali atau ke arah sebaliknya.','Satu hitungan, satu perubahan gerak.'])}<h3>Tempo</h3><p><b>Tempo</b> adalah cepat lambatnya irama. Tempo lambat: gerakan lebih lama dan penuh. Tempo cepat: gerakan lebih ringkas, tetapi urutannya tetap.</p>`)
++card('Langkah menggabungkan gerakan',ol(['Latih langkah kaki saja sambil menghitung.','Latih ayunan lengan saja.','Gabungkan dengan tempo lambat.','Naikkan ke tempo sedang, lalu cepat jika sudah lancar.'])+`<h3>Contoh kombinasi</h3>${ul(COMBOS.map(c=>c.name))}<h3>Menjaga keseimbangan dan konsentrasi</h3>${ul(['Pandang ke depan pada satu titik.','Tekuk lutut sedikit.','Dengarkan ketukan, jangan bercanda saat bergerak.','Bernapas biasa, jangan ditahan.'])}<div class="warn"><b>Hindari:</b>${ul(['Melompat ke tempo cepat sebelum hafal.','Berhenti total saat salah. Lanjutkan pada hitungan 1 berikutnya.','Melangkah terlalu lebar.','Mengayun lengan tanpa melihat jarak teman.'])}</div>`),
+()=>card('Rangkaian senam irama berkelompok',`<p><b>Rangkaian senam irama</b> adalah susunan beberapa gerakan berirama yang dilakukan berurutan: <b>pembuka, inti, dan penutup</b>.</p><h3>Tujuan berkelompok</h3>${ul(['Melatih kekompakan dan kerja sama.','Saling membantu memperbaiki gerakan.','Belajar berani tampil dan menghargai teman.'])}<p><b>Kekompakan</b> berarti bergerak pada hitungan, arah, dan waktu yang sama. Setiap anggota punya peran, misalnya pemberi aba-aba, pengatur formasi, atau pengingat urutan.</p>`)
++card('Menentukan formasi',`<p>Formasi adalah susunan posisi anggota. Pilih sesuai luas tempat.</p>${ul(['<b>Berbaris:</b> semua sejajar, mudah dilihat dari depan.','<b>Segi empat:</b> dua di depan, dua di belakang berselang.','<b>Huruf V:</b> satu di depan, yang lain menyebar ke belakang.'])}<div class="tip">Pastikan setiap anggota terlihat dan jaraknya cukup untuk merentangkan lengan.</div>`)
++card('Menyusun dan mempraktikkan rangkaian',`${ol(['Sepakati musik atau hitungan.','Pilih gerakan pembuka yang ringan.','Susun gerakan inti: langkah, lalu ayunan.','Tutup dengan gerakan pelan.','Latih per bagian, lalu seluruhnya.'])}<h3>Contoh rangkaian</h3>${ol(ROUTINE.map(r=>`<b>${r.name}</b>: ${r.d}`))}<h3>Persiapan sebelum praktik</h3>${ul(['Periksa area latihan dan pakaian.','Pemanasan bersama.','Sepakati aba-aba mulai dan berhenti.'])}<h3>Sikap saat senam</h3>${ul(['Disiplin, percaya diri, dan sportif.','Fokus pada hitungan.','Menghargai teman yang masih belajar.','Berhenti dan lapor guru jika pusing atau sakit.'])}<h3>Evaluasi hasil praktik</h3><p>Nilai bersama: ketepatan gerak, kesesuaian irama, kekompakan, dan sikap. Sampaikan satu pujian dan satu saran dengan santun.</p>`)
+];
+const AMATI=[
+ {list:Object.values(STEPS),yaw:.72,q:['Kaki mana yang bergerak lebih dulu?','Apakah kaki belakang melewati, merapat, atau jinjit?','Bagaimana posisi badan saat berat badan berpindah?']},
+ {list:Object.values(ARMS),yaw:.72,q:['Berapa lengan yang bergerak?','Setinggi apa lengan diayun?','Apa yang dilakukan lutut saat lengan turun?']},
+ {list:COMBOS.map(c=>({name:c.name,ch:c.ch,yaw:c.yaw,frames:c.frames.map((f,i)=>({p:f[0],t:'Hitungan '+(i+1),d:f[1]}))})),yaw:0,q:['Pada hitungan berapa arah berubah?','Apakah lengan dan kaki selesai bersamaan?','Gerakan mana yang paling perlu keseimbangan?']},
+ {list:ROUTINE.map((r,i)=>({name:r.name,short:r.name,ch:['budi','sari','rani','doni'][i%4],frames:r.f.map((p,j)=>({p,t:'Hitungan '+(j+1),d:r.d}))})),yaw:.45,q:['Gerakan mana yang menggunakan kaki, dan mana lengan?','Bagaimana pembuka berbeda dengan penutup?','Bagian mana yang menurutmu paling perlu dilatih bersama?']}
+];
+
+/* ====== SOAL ======
+   PG: M(pertanyaan, benar, salah1, salah2, salah3, pembahasan, level)
+   BS: B(pernyataan, true/false, pembahasan, level)
+   opsi ke-1 pada M selalu kunci; urutan diacak saat ditampilkan */
+const M=(q,a,b,c,d,e,l,fg)=>({q,o:[a,b,c,d],a:0,e,l,fg,mix:true});
+const B=(q,v,e,l)=>({q,o:['Benar','Salah'],a:v?0:1,e,l,type:'bs'});
+const S=(q,a,b,c,d,e,fg)=>({q,o:[a,b,c,d],a:0,e,l:'HOTS',fg,mix:true,type:'sit'});
+const FG=(set,key,i,yaw)=>({set,key,i,yaw});
+const QUIZ=[
+[
+M('Kelas 5 bersenam mengikuti hitungan 1–8. Unsur yang membuat semua anak tahu kapan harus bergerak adalah …','irama','kelentukan','keseimbangan','kekuatan','Irama atau ketukan memberi tanda waktu untuk setiap gerakan.','Mudah'),
+M('Gerakan Dito mengalir dari satu gerak ke gerak berikutnya tanpa berhenti mendadak. Dito sudah menunjukkan …','kontinuitas gerakan','kecepatan maksimal','daya ledak','sikap diam','Kontinuitas berarti gerakan bersambung dan tidak terputus.','Sedang'),
+M('Perhatikan gambar. Kaki kanan melangkah ke samping, kaki kiri jinjit di belakangnya. Pola ini disebut …','langkah keseimbangan','langkah biasa','langkah rapat','lompat di tempat','Ciri balanspas: melangkah ke samping dan kaki lain jinjit di belakang.','Mudah',FG('step','balanspas',2,0)),
+M('Pada langkah rapat, apa yang dilakukan kaki yang menyusul?','Berhenti rapat di samping kaki depan','Melewati kaki depan sejauh-jauhnya','Diangkat setinggi pinggang','Tetap diam di belakang','Pada bijtrekpas kaki penyusul hanya merapat, tidak melewati.','Mudah'),
+M('Pola yang kedua kakinya bergantian saling melewati seperti berjalan adalah …','langkah biasa (looppas)','langkah rapat (bijtrekpas)','langkah keseimbangan (balanspas)','sikap lilin','Looppas seperti berjalan: kaki bergantian melewati.','Mudah'),
+M('Sebelum senam irama di aula, tindakan yang paling tepat adalah …','melakukan pemanasan dan memastikan lantai aman','langsung bergerak cepat','melepas tali sepatu','berdiri sangat rapat dengan teman','Pemanasan dan area aman mengurangi risiko cedera.','Sedang'),
+B('Keseimbangan hanya diperlukan saat berdiri diam, tidak saat melangkah.',false,'Keseimbangan juga diperlukan saat bergerak, terutama ketika berat badan berpindah.','Sedang'),
+B('Aktivitas gerak berirama dapat melatih koordinasi antara telinga, kaki, dan lengan.',true,'Telinga menangkap irama, lalu kaki dan lengan bergerak menyesuaikan.','Mudah'),
+S('Lapangan hanya cukup untuk bergeser sedikit ke kanan dan kiri. Gurumu meminta gerak yang melatih keseimbangan. Pilihan terbaik adalah …','balanspas ke kanan dan kiri','looppas maju 20 langkah','lari keliling lapangan','melompat ke depan berulang','Balanspas dilakukan di ruang kecil dan melatih pemindahan berat badan.'),
+S('Saat langkah rapat, barisan Sinta makin maju melewati teman di depannya. Ternyata kaki belakangnya selalu melewati kaki depan. Saran yang tepat adalah …','hentikan kaki penyusul tepat di samping kaki depan','percepat langkahnya','tutup mata saat melangkah','ayunkan lengan lebih tinggi','Sinta melakukan langkah biasa, bukan langkah rapat. Kaki penyusul harus merapat saja.')
+],[
+M('Pusat gerak saat lengan diayun dari depan ke belakang adalah sendi …','bahu','lutut','pergelangan kaki','pinggul','Ayunan lengan berporos pada sendi bahu.','Mudah'),
+M('Perhatikan gambar. Kedua lengan menyilang di depan dada. Gerakan ini termasuk …','ayunan lengan silang','ayunan satu lengan','langkah rapat','rentang satu lengan','Lengan yang saling menyilang di depan badan adalah ayunan silang.','Mudah',FG('arm','silang',2,0)),
+M('Tono mengayun lengan kanan, lengan kirinya di pinggang. Tono melakukan …','ayunan satu lengan','ayunan dua lengan','ayunan silang','ayunan kaki','Hanya satu lengan yang berayun.','Mudah'),
+M('Fungsi ayunan lengan saat melangkah dalam gerak berirama adalah …','membantu keseimbangan dan keserasian gerak','membuat kaki tidak perlu bergerak','menghentikan irama','membuat tubuh kaku','Ayunan lengan membantu tubuh tetap seimbang dan gerak terlihat serasi.','Sedang'),
+M('Posisi awal yang tepat sebelum ayunan dua lengan adalah …','berdiri tegak dengan lengan rileks di samping badan','jongkok sambil menutup telinga','berbaring telentang','membungkuk dengan lutut terkunci','Posisi tegak dan rileks memudahkan ayunan yang halus.','Sedang'),
+M('Ayunan Mira terlihat tersentak-sentak. Perbaikan yang paling tepat adalah …','rilekskan bahu dan mengeper mengikuti irama','kencangkan seluruh otot','ayun secepat mungkin','tahan napas','Bahu rileks dan lutut mengeper membuat ayunan mengalir.','Sedang'),
+B('Pada ayunan dua lengan, tinggi kedua lengan yang searah sebaiknya sama.',true,'Tinggi yang sama membuat gerakan seimbang dan rapi.','Mudah'),
+B('Ayunan lengan sebaiknya dilakukan sekeras mungkin agar terlihat bagus.',false,'Ayunan yang terlalu keras sulit dikendalikan dan dapat mengenai teman.','Sedang'),
+S('Barisan kelompok cukup rapat. Mereka akan melakukan rentangan kedua lengan. Tindakan terbaik adalah …','melebarkan jarak dahulu agar lengan tidak saling mengenai','tetap rapat dan mengayun keras','menunduk saat merentang','mengganti dengan berlari','Jarak aman mencegah benturan.'),
+S('Raka berhasil mengayun satu lengan, tetapi badannya ikut berputar sampai hampir kehilangan arah. Apa yang perlu diperbaiki?','Jaga badan menghadap depan dan biarkan bahu sebagai poros','Putar badan lebih jauh','Angkat kedua kaki bergantian dengan cepat','Pejamkan mata','Yang berayun adalah lengan. Badan tetap terkendali menghadap depan.')
+],[
+M('Kombinasi gerak dalam senam irama berarti …','menggabungkan langkah kaki dan ayunan lengan secara serasi','melakukan satu gerak saja','bergerak tanpa hitungan','diam sambil mendengarkan musik','Kombinasi adalah gabungan dua gerak atau lebih.','Mudah'),
+M('Setelah hitungan 8 pada rangkaian yang diulang, hitungan berikutnya adalah …','1','9 sampai 16 tanpa aturan','8 lagi','0','Siklus delapan hitungan dimulai lagi dari 1.','Mudah'),
+M('Musik berubah menjadi lebih cepat. Yang harus dilakukan adalah …','memperpendek waktu tiap gerakan tanpa mengubah urutan','menghilangkan gerakan lengan','mengacak urutan','berhenti bergerak','Tempo cepat berarti jarak antar ketukan lebih pendek.','Sedang'),
+M('Urutan latihan yang paling baik untuk pemula adalah …','kaki dulu, lengan dulu, gabung pelan, lalu percepat','langsung gabung dengan tempo cepat','percepat, gabung, lalu belajar kaki','hanya menonton','Belajar bertahap memudahkan otak mengoordinasikan gerak.','Sedang'),
+M('Agar tetap seimbang saat menggabungkan gerakan, sebaiknya …','pandangan ke depan dan lutut sedikit lentur','lutut dikunci','melihat ke langit-langit','melangkah selebar mungkin','Pandangan tetap dan lutut lentur menstabilkan tubuh.','Mudah'),
+M('Perhatikan gambar. Kaki melangkah ke samping sambil kedua lengan diangkat. Ini contoh …','kombinasi langkah dan ayunan dua lengan','ayunan satu lengan saja','gerak tanpa langkah','langkah biasa tanpa lengan','Kaki melangkah dan dua lengan bergerak bersamaan.','Sedang',FG('combo',1,0,0)),
+B('Tempo adalah cepat atau lambatnya irama.',true,'Tempo menunjukkan kecepatan ketukan.','Mudah'),
+B('Jika tertinggal satu hitungan, cara terbaik adalah melompati banyak gerak secara terburu-buru dan tidak perlu mendengar ketukan.',false,'Dengarkan ketukan, lalu masuk kembali dengan tepat, misalnya pada hitungan 1 berikutnya.','Sedang'),
+S('Pola: hitungan ganjil kedua lengan naik, hitungan genap turun. Pada hitungan 5, posisi lengan seharusnya …','naik','turun','satu naik satu turun','menyilang di belakang','Lima adalah bilangan ganjil, jadi kedua lengan naik.'),
+S('Kelompok Ayu selalu kacau pada tempo cepat, tetapi rapi pada tempo lambat. Langkah terbaik adalah …','menaikkan tempo sedikit demi sedikit dari tempo sedang','langsung tampil dengan tempo cepat','menghapus hitungan','menyuruh satu anak bergerak sendiri','Peningkatan bertahap memberi waktu tubuh beradaptasi.')
+],[
+M('Urutan bagian rangkaian senam irama yang tepat adalah …','pembuka – inti – penutup','penutup – inti – pembuka','inti – penutup – pembuka','pembuka – penutup – inti','Rangkaian dimulai ringan, masuk ke inti, lalu ditutup dengan tenang.','Mudah'),
+M('Tanda kelompok yang kompak adalah …','bergerak pada hitungan dan arah yang sama','satu anak paling cepat selesai','setiap anak memakai urutan sendiri','anggota saling menyalahkan','Kekompakan terlihat dari keseragaman waktu dan arah.','Mudah'),
+M('Formasi satu anak di depan dan yang lain menyebar ke belakang di kedua sisi disebut formasi …','huruf V','berbaris sejajar','lingkaran','satu banjar','Susunannya menyerupai huruf V.','Mudah'),
+M('Hal pertama yang perlu disepakati saat menyusun rangkaian kelompok adalah …','musik atau hitungan yang dipakai','siapa yang boleh tidak latihan','warna botol minum','hadiah setelah tampil','Irama menjadi dasar penyusunan setiap gerakan.','Sedang'),
+M('Saat praktik, temanmu merasa pusing. Sikap yang tepat adalah …','mengajaknya berhenti dan melapor kepada guru','menyuruhnya terus bergerak','menertawakannya','membiarkannya sendirian','Keselamatan lebih penting daripada menyelesaikan rangkaian.','Sedang'),
+M('Gerakan penutup sebaiknya dilakukan …','pelan sambil mengatur napas','paling cepat dan keras','dengan lompatan tinggi','tanpa hitungan dan berlarian','Penutup membantu tubuh kembali tenang.','Sedang'),
+B('Dalam kelompok, memberi saran perlu disampaikan dengan santun.',true,'Saran yang santun membantu teman memperbaiki gerak tanpa berkecil hati.','Mudah'),
+B('Formasi boleh dibuat tanpa memikirkan jarak antaranggota.',false,'Jarak penting agar lengan dan kaki tidak saling mengenai.','Mudah'),
+S('Aula sempit memanjang ke belakang dan penonton berada di depan. Anggota belakang sering tertutup. Solusi terbaik adalah …','mengatur posisi berselang agar semua terlihat dan tetap berjarak','semua berdiri di belakang satu orang','anggota belakang tidak bergerak','berdiri saling menempel','Posisi berselang membuat semua terlihat dan aman.'),
+S('Video latihan menunjukkan gerakan sudah benar, tetapi tiap anak mulai pada waktu berbeda. Perbaikan yang paling berguna adalah …','menetapkan satu pemberi aba-aba dan hitungan awal bersama','mengganti seragam','menambah gerakan yang lebih sulit','mengurangi anggota','Masalahnya pada waktu mulai, jadi perlu aba-aba bersama.')
+]];
+const EXAM=[
+M('Aktivitas gerak berirama adalah gerak tubuh yang …','mengikuti ketukan, hitungan, atau musik','dilakukan tanpa aturan sama sekali','hanya berupa lari cepat','dilakukan dalam keadaan diam','Irama menjadi panduan gerak.'),
+M('Tubuh yang mampu bergerak luwes tanpa kaku menunjukkan unsur …','kelentukan','irama','tempo','formasi','Kelentukan adalah keluwesan tubuh dan sendi.'),
+M('Kaki kanan maju, kaki kiri maju melewatinya, lalu seterusnya. Itu adalah …','langkah biasa','langkah rapat','langkah keseimbangan','ayunan silang','Kaki saling melewati adalah ciri looppas.'),
+M('Perhatikan gambar. Kaki kiri baru menyusul sampai merapat ke kaki kanan. Pola ini adalah …','langkah rapat','langkah biasa','langkah keseimbangan','lompat kangkang','Bijtrekpas: melangkah lalu merapat.',undefined,FG('step','bijtrekpas',2,.72)),
+M('Gerakan balanspas ditandai dengan …','kaki lain jinjit di belakang setelah melangkah ke samping','kedua kaki melompat bersama','kaki saling melewati ke depan','kedua lengan menyilang tanpa langkah','Itulah ciri langkah keseimbangan.'),
+M('Lengan kanan berayun ke samping dan tangan kiri di pinggang. Ini …','ayunan satu lengan','ayunan dua lengan','ayunan silang','langkah rapat','Hanya satu lengan yang berayun.'),
+M('Kedua lengan diayun bersama ke depan setinggi bahu. Ini …','ayunan dua lengan','ayunan satu lengan','balanspas','looppas','Dua lengan bergerak bersamaan.'),
+M('Ayunan lengan silang terjadi ketika …','kedua lengan menyilang di depan badan','satu lengan diam di atas','kedua kaki menyilang sambil berlari','tangan di pinggang','Silang dilakukan oleh kedua lengan.'),
+M('Koordinasi langkah dan ayunan terlihat baik jika …','kaki dan lengan bergerak serasi mengikuti ketukan','kaki selesai jauh sebelum lengan','lengan bergerak acak','tubuh berhenti tiap hitungan lama sekali','Serasi dan tepat ketukan adalah tanda koordinasi.'),
+M('Tempo yang lambat berarti …','jarak waktu antar ketukan lebih panjang','jumlah hitungan menjadi nol','gerakan tidak perlu diselesaikan','jarak waktu antar ketukan lebih pendek','Lambat: ketukan berjauhan.'),
+M('Rangkaian senam irama kelompok umumnya disusun dari …','pembuka, inti, dan penutup','penutup saja','inti tanpa urutan','lomba lari dan istirahat','Susunan ini membuat latihan aman dan teratur.'),
+M('Sikap kerja sama saat latihan ditunjukkan dengan …','membantu teman berlatih bagian yang sulit','mengejek teman yang salah','berlatih sendiri dan pergi','memaksakan pendapat','Saling membantu memperkuat kekompakan.'),
+B('Pada langkah rapat, kaki penyusul harus melewati kaki depan.',false,'Kaki penyusul hanya merapat.'),
+B('Hitungan 1–8 membantu anggota kelompok bergerak bersamaan.',true,'Hitungan menjadi tanda waktu bersama.'),
+B('Pemanasan tidak diperlukan jika gerakannya berirama.',false,'Pemanasan tetap penting untuk mencegah cedera.'),
+B('Lutut yang mengeper membantu gerakan terasa luwes dan seimbang.',true,'Mengeper meredam gerak dan menjaga keseimbangan.'),
+S('Seorang anak sering hampir jatuh saat balanspas karena badannya sangat miring. Saran terbaik adalah …','tegakkan badan, pandang depan, dan perkecil langkah','miringkan badan lebih jauh','tutup mata','percepat musik','Badan terkendali dan langkah secukupnya menjaga keseimbangan.'),
+S('Pola hitungan 1–4 melangkah ke kanan dan 5–8 ke kiri. Pada hitungan 6, kelompok seharusnya …','bergerak ke arah kiri','bergerak ke arah kanan','berhenti dan duduk','mengulang pembuka','Hitungan 5–8 adalah arah kiri.'),
+S('Saat tempo dinaikkan, gerakan lengan temanmu tidak selesai dan kakinya kacau. Keputusan paling tepat adalah …','turunkan tempo, latih sampai lancar, lalu naikkan bertahap','naikkan tempo lagi','hapus semua gerakan lengan selamanya','minta ia keluar dari kelompok','Latihan bertahap memperbaiki koordinasi.'),
+S('Lantai ruang senam basah di satu sudut dan formasi kelompokmu memakai sudut itu. Apa yang harus dilakukan?','Lapor guru, keringkan atau pindahkan formasi sebelum mulai','Tetap tampil dengan gerakan cepat','Lepas sepatu lalu melompat','Meminta teman paling kecil berdiri di sana','Keselamatan diperiksa sebelum praktik.')
+];
+
+/* ====== PENYIMPANAN ====== */
+const KEY='pjok5bab6_v1';
+let store={done:[0,0,0,0],quiz:[null,null,null,null],exam:null,last:[0,0,0,0]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.done))store=Object.assign(store,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const app=document.getElementById('app');
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+let cleanups=[];
+const onLeave=f=>cleanups.push(f);
+function leave(){cleanups.forEach(f=>f());cleanups=[];}
+function stage(el,o){const s=new Stage(el,o);onLeave(()=>s.stop());return s;}
+const LOGO=document.getElementById('logoSrc').textContent.trim();
+const brand=()=>`<div class="brand"><span class="logo"><img src="${LOGO}" alt="Logo S.R.L Course"></span><span>S.R.L COURSE<small>PJOK INTERAKTIF</small></span></div>`;
+function shell(body,right){
+  app.innerHTML=`<header class="top"><div class="top-in">${brand()}<div>${right||''}</div></div></header><main class="wrap fade">${body}</main>`;
+  window.scrollTo(0,0);
+}
+const homeBtn=`<button class="btn ghost sm" data-home>Beranda</button>`;
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))home();});
+function chips(el,items,active,fn){
+  el.innerHTML=items.map((t,i)=>`<button class="chip${i===active?' on':''}" aria-pressed="${i===active}">${t}</button>`).join('');
+  $$('button',el).forEach((b,i)=>b.onclick=()=>{$$('button',el).forEach((x,j)=>{x.classList.toggle('on',i===j);x.setAttribute('aria-pressed',i===j);});fn(i);});
+}
+const viewIdx=y=>y<.3?0:y<1.2?1:2;
+function viewChips(el,st){chips(el,['Depan','Serong','Samping'],viewIdx(st.yaw),i=>st.setYaw([0,.72,1.5][i]));}
+
+/* ====== HALAMAN AWAL ====== */
+function cover(){
+  leave();
+  const notes=['8%,18%,3.2rem,0s','88%,12%,2.4rem,1s','46%,7%,2rem,2s','93%,62%,3rem,3s'].map((n,i)=>{const [x,y,s,d]=n.split(',');return `<span class="note" style="left:${x};top:${y};font-size:${s};animation-delay:${d}">${i%2?'♫':'♪'}</span>`;}).join('');
+  app.innerHTML=`<div class="cover fade">${notes}
+  <div class="cover-top">${brand()}</div>
+  <div class="cover-main"><div>
+    <span class="tag">PJOK KELAS 5 BAB 6</span>
+    <h1>AKTIVITAS GERAK BERIRAMA</h1>
+    <p><b>Belajar Gerak, Irama, dan Koordinasi Tubuh.</b></p>
+    <p>Mari bergerak mengikuti irama, menjaga keseimbangan, dan melatih koordinasi tubuh.</p>
+    <button class="btn org" id="go">MULAI BELAJAR</button>
+  </div><div class="art" id="art"></div></div>
+  <footer class="maker">Dibuat oleh:<b>AHMAD SHOLEH, S.Pd.</b></footer></div>`;
+  const who=[{ch:'budi',ox:-92,oz:-8},{ch:'rani',ox:92,oz:-8},{ch:'sari',oz:26}];
+  const poses=[open8[0],open8[2],open8[3],open8[4],close8(A.up,A.down)[0][0],open8[5]];
+  const st=stage($('#art'),{W:360,H:300,floor:258,scale:1,figs:who.map(w=>Object.assign({pose:poses[1]},w))});
+  let i=1;const t=setInterval(()=>{i=(i+1)%poses.length;st.to(poses[i],650);},900);
+  onLeave(()=>clearInterval(t));
+  $('#go').onclick=home;
+}
+/* ====== BERANDA ====== */
+function home(){
+  leave();
+  const n=store.done.filter(Boolean).length,all=n===4;
+  shell(`<div class="card"><span class="tag">BAB 6</span><h2 style="margin-top:8px">Aktivitas Gerak Berirama</h2>
+  <p>Progres belajar: <b>${n} dari 4 pertemuan selesai (${n*25}%)</b></p><div class="bar"><i style="width:${n*25}%"></i></div>
+  <p style="font-size:.88rem;color:var(--mut);margin:8px 0 0">Pertemuan dinyatakan selesai setelah 10 soal latihannya dikerjakan.</p></div>
+  <div class="grid2">${MEET.map((m,i)=>`<article class="card meet"><div class="thumb" style="max-width:240px;width:100%;margin-inline:auto">${m.thumb()}</div>
+    <span class="tag" style="align-self:flex-start">PERTEMUAN ${i+1}</span><h3 style="margin-top:8px">${m.title}</h3><p>${m.desc}</p>
+    <div class="row between"><span class="done">${store.done[i]?'✔ Selesai · Nilai '+store.quiz[i]:''}</span><button class="btn" data-m="${i}">PELAJARI</button></div></article>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Asesmen Sumatif Bab (20 soal)</h3>
+    <p>${all?(store.exam!==null?'Nilai terakhirmu: <b>'+store.exam+'</b>':'Semua pertemuan selesai. Kamu siap!'):'🔒 Selesaikan 4 pertemuan dulu ('+n+'/4).'}</p>
+    <div class="row"><button class="btn green" id="exam" ${all?'':'disabled'}>MULAI ASESMEN</button><button class="btn org" id="sumbab">RANGKUMAN BAB 6</button></div></div>
+  <div class="row center"><button class="btn ghost sm" id="reset">Reset progres</button></div>
+  <footer class="maker">Dibuat oleh:<b>AHMAD SHOLEH, S.Pd.</b></footer>`,`<button class="btn ghost sm" id="cov">Halaman awal</button>`);
+  $$('[data-m]').forEach(b=>b.onclick=()=>meeting(+b.dataset.m,0));
+  $('#exam').onclick=()=>exam();
+  $('#sumbab').onclick=summary;
+  $('#cov').onclick=cover;
+  $('#reset').onclick=()=>modal('Hapus semua progres?','Nilai latihan, asesmen, dan tanda selesai di perangkat ini akan dihapus.','Ya, hapus',()=>{
+    store={done:[0,0,0,0],quiz:[null,null,null,null],exam:null,last:[0,0,0,0]};save();
+    Object.keys(sessions).forEach(k=>delete sessions[k]);home();});
+}
+function modal(title,text,yes,fn){
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<div class="card fade" role="dialog" aria-modal="true"><h3>${title}</h3><p>${text}</p><div class="row between"><button class="btn ghost" id="mNo">Batal</button><button class="btn org" id="mYes">${yes}</button></div></div>`;
+  document.body.appendChild(d);onLeave(()=>d.remove());
+  $('#mNo',d).onclick=()=>d.remove();$('#mYes',d).onclick=()=>{d.remove();fn();};
+}
+/* ====== PERTEMUAN ====== */
+const sessions={},preAns={};
+function meeting(m,s){
+  leave();store.last[m]=s;save();
+  shell(`<span class="tag">PERTEMUAN ${m+1}</span><h2 style="margin-top:8px;font-size:1.2rem">${MEET[m].title}</h2>
+  <nav class="steps">${SECT.map((t,i)=>`<button class="${i===s?'on':''}" data-s="${i}">${i+1}. ${t}</button>`).join('')}</nav>
+  <section id="sec"></section>
+  <div class="nav"><button class="btn ghost" id="prev">◀ SEBELUMNYA</button><button class="btn" id="next">SELANJUTNYA ▶</button></div>`,homeBtn);
+  $$('[data-s]').forEach(b=>b.onclick=()=>meeting(m,+b.dataset.s));
+  const bar=$('.steps'),on=$('.steps .on');bar.scrollLeft=on.offsetLeft-bar.offsetLeft-40;
+  $('#prev').onclick=()=>s?meeting(m,s-1):home();
+  $('#next').onclick=()=>s<6?meeting(m,s+1):home();
+  if(s===6)$('#next').textContent='KE BERANDA ▶';
+  [preSec,goalSec,matSec,watchSec,simSec,quizSec,sumSec][s]($('#sec'),m);
+}
+function preSec(el,m){
+  const key=m;preAns[key]=preAns[key]||[null,null,null];
+  el.innerHTML=`<h2>Pengetahuan Awal</h2><p>Amati, bandingkan, dan perkirakan. Tidak ada nilai di bagian ini.</p>`+MEET[m].pre.map((p,i)=>`<div class="card"><p><b>${i+1}. ${p.q}</b></p><div>${p.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><b>${'ABC'[j]}</b><span>${o}</span></button>`).join('')}</div><input class="input" data-i="${i}" placeholder="Atau tulis jawaban singkatmu, lalu tekan Enter" maxlength="150" aria-label="Jawaban singkat"><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-send="${i}">Kirim jawaban</button></div><div class="tip" hidden id="fb${i}"></div></div>`).join('');
+  const show=(i,j)=>{
+    const p=MEET[m].pre[i],fb=$('#fb'+i,el);fb.hidden=false;
+    $$(`[data-q="${i}"]`,el).forEach((b,k)=>b.classList.toggle('sel',k===j));
+    fb.textContent=typeof j==='number'?p.r[j]:'Terima kasih sudah berpendapat! Simpan jawabanmu, lalu bandingkan dengan apa yang kamu temukan di bagian Materi dan Simulasi. Apakah sama atau perlu diubah?';
+  };
+  $$('.opt',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.o;preAns[key][i]=j;show(i,j);});
+  const send=i=>{const v=$(`[data-i="${i}"]`,el);if(v.value.trim().length<3){v.focus();v.placeholder='Tulis minimal 3 huruf, ya';return;}preAns[key][i]=v.value;show(i,'t');};
+  $$('[data-send]',el).forEach(b=>b.onclick=()=>send(+b.dataset.send));
+  $$('.input',el).forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')send(+x.dataset.i);});
+  preAns[key].forEach((a,i)=>{if(a===null)return;if(typeof a==='number')show(i,a);else{$(`[data-i="${i}"]`,el).value=a;show(i,'t');}});
+}
+function goalSec(el,m){
+  el.innerHTML=`<div class="card"><h2>Tujuan Pembelajaran</h2><p>Setelah belajar, kamu dapat:</p>${ol(MEET[m].goals)}<div class="fig" style="max-width:240px;margin-inline:auto">${MEET[m].thumb()}</div></div>`;
+}
+function matSec(el,m){el.innerHTML=`<h2>Materi Pembelajaran</h2>`+MATERI[m]();}
+/* Amati: gerakan berputar otomatis */
+function watchSec(el,m){
+  const d=AMATI[m];
+  el.innerHTML=`<h2>Amati Gerakan</h2><p>Pilih gerakan, ubah sudut pandang, lalu amati.</p><div class="chips" id="list"></div><div class="split"><div><div class="stage" id="st"></div><div class="chips" id="vw"></div></div><div><div class="desc" id="d"></div><button class="btn sm" id="pp">Jeda</button><div class="info" style="margin-top:14px"><b>Perhatikan:</b>${ul(d.q)}</div></div></div>`;
+  let cur=d.list[0],i=0,play=true;
+  const st=stage($('#st'),{yaw:d.yaw,figs:[{ch:cur.ch,pose:cur.frames[0].p}]});
+  const text=()=>$('#d').innerHTML=`<b>${cur.name}</b><br>${cur.frames[i].t}: ${cur.frames[i].d}`;
+  const tick=()=>{i=(i+1)%cur.frames.length;st.to(cur.frames[i].p,600);text();};
+  let t=setInterval(tick,1100);onLeave(()=>clearInterval(t));
+  chips($('#list'),d.list.map(x=>x.short||x.name),0,k=>{cur=d.list[k];i=0;st.figs[0]={ch:cur.ch,pose:st.figs[0].pose};st.to(cur.frames[0].p,400);if(cur.yaw!==undefined){st.yaw=cur.yaw;viewChips($('#vw'),st);}text();});
+  viewChips($('#vw'),st);text();
+  $('#pp').onclick=e=>{play=!play;e.target.textContent=play?'Jeda':'Lanjutkan';clearInterval(t);if(play)t=setInterval(tick,1100);else st.pause();};
+}
+function simSec(el,m){[sim1,sim2,sim3,sim4][m](el);}
+/* 1: Laboratorium Langkah Kaki */
+function sim1(el){
+  el.innerHTML=`<h2>Laboratorium Langkah Kaki</h2><div class="chips" id="list"></div><div class="split"><div><div class="stage" id="st"></div><div class="chips" id="vw"></div><p style="font-size:.86rem"><span style="color:#e8590c">▬ ▶</span> arah kaki kanan &nbsp; <span style="color:#1d5fd1">▬ ▶</span> arah kaki kiri</p></div>
+  <div><div class="dots" id="dots"></div><div class="desc" id="d" aria-live="polite"></div><div class="row"><button class="btn ghost sm" id="p">◀ GERAKAN SEBELUMNYA</button><button class="btn sm" id="n">GERAKAN BERIKUTNYA ▶</button><button class="btn org sm" id="r">↻ ULANGI GERAKAN</button></div></div></div><div class="card" style="margin-top:16px" id="ch"></div>`;
+  const keys=Object.keys(STEPS);let cur=STEPS[keys[0]],i=0,auto=0;
+  const st=stage($('#st'),{yaw:.72,figs:[{ch:cur.ch,pose:cur.frames[0].p}]});
+  const stopAuto=()=>{clearInterval(auto);auto=0;};onLeave(stopAuto);
+  function go(k,ms){
+    const prev=cur.frames[i].p;i=k;
+    st.arrows=i?{from:cur.frames[i-1].p,to:cur.frames[i].p}:null;
+    st.to(cur.frames[i].p,ms||700);
+    $('#d').innerHTML=`<b>Tahap ${i+1} dari ${cur.frames.length}: ${cur.frames[i].t}</b><br>${cur.frames[i].d}`;
+    $('#dots').innerHTML=cur.frames.map((_,j)=>`<span class="${j===i?'fill':''}">${j+1}</span>`).join('');
+    $('#p').disabled=i===0;$('#n').disabled=i===cur.frames.length-1;
+  }
+  chips($('#list'),keys.map(k=>STEPS[k].short),0,k=>{stopAuto();cur=STEPS[keys[k]];i=0;st.figs[0].ch=cur.ch;go(0,400);});
+  viewChips($('#vw'),st);
+  $('#p').onclick=()=>{stopAuto();if(i>0)go(i-1);};
+  $('#n').onclick=()=>{stopAuto();if(i<cur.frames.length-1)go(i+1);};
+  $('#r').onclick=()=>{stopAuto();go(0,450);auto=setInterval(()=>{if(i<cur.frames.length-1)go(i+1);else stopAuto();},1100);};
+  go(0,10);
+  challenge($('#ch'),'Tantangan: Pilih Langkah yang Tepat',[
+    {s:'Barisan harus maju dari pintu ke tengah aula dengan santai mengikuti irama, seperti berjalan.',o:['Langkah biasa','Langkah rapat','Langkah keseimbangan'],a:0,e:'Langkah biasa paling cocok untuk berpindah maju dengan kaki bergantian.'},
+    {s:'Kelompok ingin maju sedikit demi sedikit, dan pada setiap ketukan genap kedua kaki harus bertemu.',o:['Langkah biasa','Langkah rapat','Langkah keseimbangan'],a:1,e:'Pada langkah rapat, kaki penyusul selalu merapat.'},
+    {s:'Tempatnya sempit. Gerakan harus bergantian ke kanan dan kiri sambil memindahkan berat badan.',o:['Langkah biasa','Langkah rapat','Langkah keseimbangan'],a:2,e:'Langkah keseimbangan memakai ruang kecil dan melatih pemindahan berat badan.'}]);
+}
+function challenge(el,title,list,demo){
+  let n=0,ok=0;
+  function show(){
+    if(n>=list.length){el.innerHTML=`<h3>${title}</h3><p>Selesai! Kamu tepat <b>${ok} dari ${list.length}</b>.</p><button class="btn sm" id="again">Coba lagi</button>`;$('#again',el).onclick=()=>{n=0;ok=0;show();};return;}
+    const c=list[n];
+    el.innerHTML=`<h3>${title}</h3><p><b>${n+1}/${list.length}.</b> ${c.s}</p><div class="row">${c.o.map((o,j)=>`<button class="chip" data-j="${j}">${o}</button>`).join('')}</div><div id="f" aria-live="polite"></div>`;
+    $$('[data-j]',el).forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j,right=j===c.a;if(right)ok++;
+      $$('[data-j]',el).forEach((x,k)=>{x.disabled=true;if(k===c.a||k===j){x.style.opacity=1;x.style.background=k===c.a?'var(--green-l)':'var(--red-l)';x.style.borderColor=k===c.a?'var(--green)':'var(--red)';}});
+      $('#f',el).innerHTML=`<div class="${right?'tip':'warn'}"><b>${right?'Tepat!':'Belum tepat.'}</b> ${c.e}</div><button class="btn sm" id="nx">Lanjut</button>`;
+      $('#nx',el).onclick=()=>{n++;show();};
+    });
+  }
+  show();
+}
+/* pemutar berurutan dengan mulai/jeda/lanjut */
+function player(len,delay,onStep,onEnd){
+  let i=-1,t=0,state='idle';
+  const run=()=>{if(i+1>=len){state='end';onEnd&&onEnd();return;}i++;onStep(i);t=setTimeout(run,delay());};
+  const api={start(){clearTimeout(t);i=-1;state='play';run();},pause(){if(state==='play'){clearTimeout(t);state='pause';}},
+    resume(){if(state==='pause'){state='play';run();}},stop(){clearTimeout(t);i=-1;state='idle';},get state(){return state;},get i(){return i;}};
+  onLeave(()=>clearTimeout(t));return api;
+}
+/* 2: Laboratorium Ayunan Lengan */
+function sim2(el){
+  el.innerHTML=`<h2>Laboratorium Ayunan Lengan</h2><div class="chips" id="list"></div><div class="split"><div><div class="stage" id="st"></div><div class="chips" id="vw"></div></div>
+  <div><div class="dots" id="dots"></div><div class="desc" id="d" aria-live="polite"></div><div class="row"><button class="btn green sm" id="go">▶ MULAI</button><button class="btn ghost sm" id="pa">❚❚ JEDA</button><button class="btn sm" id="re">▶ LANJUTKAN</button><button class="btn org sm" id="ul">↻ ULANGI</button></div></div></div>`;
+  const keys=Object.keys(ARMS);let cur=ARMS[keys[0]],pl;
+  const st=stage($('#st'),{yaw:.72,figs:[{ch:cur.ch,pose:cur.frames[0].p}]});
+  const btn=()=>{const s=pl.state;$('#pa').disabled=s!=='play';$('#re').disabled=s!=='pause';$('#go').disabled=s==='play'||s==='pause';};
+  const info=i=>{const f=cur.frames[i];$('#d').innerHTML=`<b>${cur.name} · ${f.t}</b><br>${f.d}`;$('#dots').innerHTML=cur.frames.map((_,j)=>`<span class="${j===i?'fill':''}">${j+1}</span>`).join('');};
+  function make(){
+    if(pl)pl.stop();
+    pl=player(cur.frames.length,()=>1300,i=>{st.to(cur.frames[i].p,850);info(i);},()=>{$('#d').innerHTML+=`<br><i>Selesai. Tekan ULANGI untuk melihat lagi.</i>`;btn();});
+    info(0);btn();
+  }
+  chips($('#list'),keys.map(k=>ARMS[k].name),0,k=>{cur=ARMS[keys[k]];st.figs[0].ch=cur.ch;st.to(cur.frames[0].p,400);make();});
+  viewChips($('#vw'),st);make();
+  $('#go').onclick=$('#ul').onclick=()=>{pl.start();btn();};
+  $('#pa').onclick=()=>{pl.pause();st.pause();btn();};
+  $('#re').onclick=()=>{if(pl.state==='pause'){st.to(cur.frames[pl.i].p,500);pl.resume();btn();}};
+}
+/* bunyi ketukan */
+let actx=null;
+function beep(accent){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+    o.frequency.value=accent?1050:680;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.11);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.12);
+  }catch(e){}
+}
+const TEMPO=[1100,750,500];
+const countsHTML=`<div class="counts" id="cnt">${[1,2,3,4,5,6,7,8].map(n=>`<span>${n}</span>`).join('')}</div>`;
+const lit=i=>$$('#cnt span').forEach((s,j)=>s.classList.toggle('on',i===j));
+/* 3: Studio Kombinasi Gerak */
+function sim3(el){
+  el.innerHTML=`<h2>Studio Kombinasi Gerak</h2><div class="chips" id="list"></div><div class="split"><div><div class="stage" id="st"></div><div class="chips" id="vw"></div></div>
+  <div>${countsHTML}<div class="desc" id="d" aria-live="polite"></div><b>Tempo</b><div class="chips" id="tp"></div><label class="row" style="margin-bottom:10px"><input type="checkbox" id="snd" checked> Bunyi ketukan</label><div class="row"><button class="btn green sm" id="go">▶ MULAI</button><button class="btn ghost sm" id="pa">❚❚ JEDA</button><button class="btn org sm" id="ul">↻ ULANGI</button></div></div></div><div class="card" style="margin-top:16px" id="ch"></div>`;
+  let cur=COMBOS[0],tempo=1,pl;
+  const st=stage($('#st'),{yaw:cur.yaw,figs:[{ch:cur.ch,pose:P()}]});
+  const btn=()=>{const s=pl.state;$('#pa').disabled=s!=='play';$('#go').disabled=s==='play';$('#go').textContent=s==='pause'?'▶ LANJUT':'▶ MULAI';};
+  function make(){
+    if(pl)pl.stop();
+    pl=player(8,()=>TEMPO[tempo],i=>{st.to(cur.frames[i][0],TEMPO[tempo]*.8);lit(i);if($('#snd').checked)beep(i===0);$('#d').innerHTML=`<b>Hitungan ${i+1}</b><br>${cur.frames[i][1]}`;},
+      ()=>{$('#d').innerHTML='<b>Satu rangkaian selesai! 👏</b><br>Tekan ULANGI untuk mencoba lagi, atau pilih tempo lain.';lit(-1);btn();});
+    lit(-1);$('#d').innerHTML=`<b>${cur.name}</b><br>Tekan MULAI, lalu ikuti gerakan sambil menghitung.`;btn();
+  }
+  chips($('#list'),COMBOS.map(c=>c.name),0,k=>{cur=COMBOS[k];st.figs[0].ch=cur.ch;st.yaw=cur.yaw;st.to(P(),300);viewChips($('#vw'),st);make();});
+  chips($('#tp'),['Lambat','Sedang','Cepat'],1,k=>tempo=k);
+  viewChips($('#vw'),st);make();
+  $('#go').onclick=()=>{if(pl.state==='pause')pl.resume();else pl.start();btn();};
+  $('#pa').onclick=()=>{pl.pause();st.pause();btn();};
+  $('#ul').onclick=()=>{pl.start();btn();};
+  const opts=['Kombinasi A','Kombinasi B','Kombinasi C'];
+  challenge($('#ch'),'Tantangan Koordinasi',[
+    {s:'Hitungan 1–4 melangkah ke kanan, 5–8 ke kiri. Pada hitungan ganjil kedua lengan naik, hitungan genap turun. Kombinasi mana?',o:opts,a:1,e:'Kombinasi B: langkah rapat ke samping dengan ayunan dua lengan.'},
+    {s:'Hitungan 1–4 maju, 5–8 mundur, dengan lengan kanan dan kiri berayun bergantian. Kombinasi mana?',o:opts,a:0,e:'Kombinasi A: langkah biasa dengan ayunan bergantian.'},
+    {s:'Pada hitungan 2, satu kaki jinjit di belakang dan kedua lengan menyilang. Kombinasi mana?',o:opts,a:2,e:'Kombinasi C: langkah keseimbangan dengan ayunan silang.'}]);
+}
+/* 4: Arena Senam Irama Kelompok */
+const FORM={'Berbaris':[[-150,0],[-50,0],[50,0],[150,0]],'Segi empat':[[-115,42],[55,42],[-55,-48],[115,-48]],'Huruf V':[[0,55],[-85,0],[85,0],[160,-50]]};
+function sim4(el){
+  el.innerHTML=`<h2>Arena Senam Irama Kelompok</h2><b>Formasi</b><div class="chips" id="fm"></div><div class="stage" id="st"></div>${countsHTML}<div class="desc" id="d" aria-live="polite"></div>
+  <b>Tempo</b><div class="chips" id="tp"></div><div class="row"><button class="btn green sm" id="go">▶ MULAI</button><button class="btn ghost sm" id="pa">❚❚ JEDA</button><button class="btn org sm" id="ul">↻ ULANGI</button><label class="row"><input type="checkbox" id="snd" checked> Bunyi ketukan</label></div>
+  <div class="chips" id="seq" style="margin-top:14px"></div><div class="card" style="margin-top:16px" id="sorter"></div>`;
+  let tempo=1,from=0,pl;
+  const names=Object.keys(FORM);
+  const figs=['budi','rani','sari','doni'].map((ch,i)=>({ch,pose:P(),ox:FORM[names[1]][i][0],oz:FORM[names[1]][i][1]}));
+  const st=stage($('#st'),{W:460,H:300,floor:246,scale:.92,figs});
+  const btn=()=>{const s=pl.state;$('#pa').disabled=s!=='play';$('#go').disabled=s==='play';$('#go').textContent=s==='pause'?'▶ LANJUT':'▶ MULAI';};
+  const mark=r=>$$('#seq button').forEach((b,j)=>{b.classList.toggle('on',j===r);b.setAttribute('aria-pressed',j===r);});
+  function intro(){const r=ROUTINE[from];mark(from);lit(-1);$('#d').innerHTML=`<b>Mulai dari: ${from+1}. ${r.name}</b><br>${r.d}`;}
+  function make(){
+    if(pl)pl.stop();
+    pl=player((8-from)*8,()=>TEMPO[tempo],i=>{const k=from*8+i,r=ROUTINE[k>>3],c=k%8;st.to(r.f[c],TEMPO[tempo]*.8);lit(c);mark(k>>3);if($('#snd').checked)beep(c===0);$('#d').innerHTML=`<b>Gerakan ${(k>>3)+1}/8: ${r.name}</b> · hitungan ${c+1}<br>${r.d}`;},
+      ()=>{lit(-1);$('#d').innerHTML='<b>Rangkaian selesai! Kelompokmu hebat! 👏</b><br>Tekan ULANGI untuk tampil lagi.';btn();});
+    btn();
+  }
+  chips($('#seq'),ROUTINE.map((r,i)=>(i+1)+'. '+r.name),0,k=>{from=k;make();st.to(P(),300);intro();});
+  chips($('#fm'),names,1,k=>{FORM[names[k]].forEach((p,i)=>{figs[i].ox=p[0];figs[i].oz=p[1];});st.draw();});
+  chips($('#tp'),['Lambat','Sedang','Cepat'],1,k=>tempo=k);
+  make();intro();
+  $('#go').onclick=()=>{if(pl.state==='pause')pl.resume();else pl.start();btn();};
+  $('#pa').onclick=()=>{pl.pause();st.pause();btn();};
+  $('#ul').onclick=()=>{from=0;make();pl.start();btn();};
+  sorter($('#sorter'));
+}
+/* aktivitas menyusun urutan (sentuh, mouse, atau tombol panah) */
+function sorter(el){
+  const correct=ROUTINE.map(r=>r.id);
+  let order=shuffle(correct);while(order.join()===correct.join())order=shuffle(correct);
+  el.innerHTML=`<h3>Susun Urutan Gerakan</h3><p>Seret kartu (atau tekan ▲▼) sampai sesuai <b>contoh rangkaian</b> pada materi: pembuka, lalu tiga langkah kaki (biasa → rapat → keseimbangan), tiga ayunan (satu → dua → silang), dan penutup.</p><ol class="sort"></ol><div class="row"><button class="btn green sm" id="ck">PERIKSA URUTAN</button><button class="btn ghost sm" id="mx">Acak ulang</button></div><div id="sf" aria-live="polite"></div>`;
+  const list=$('.sort',el);
+  const thumb={buka:3,biasa:2,rapat:0,seimbang:1,satu:4,dua:1,silang:1,tutup:6};
+  list.innerHTML=order.map(id=>{const r=ROUTINE.find(x=>x.id===id);return `<li data-id="${id}"><span aria-hidden="true">⠿</span><span class="mini">${still(r.f[thumb[id]],'budi',{yaw:id==='biasa'?.72:0,plain:true})}</span><span class="nm">${r.name}</span><button class="ar" data-d="-1" aria-label="Naikkan ${r.name}">▲</button><button class="ar" data-d="1" aria-label="Turunkan ${r.name}">▼</button></li>`;}).join('');
+  const clear=()=>{$$('li',list).forEach(li=>li.classList.remove('ok','no'));$('#sf',el).innerHTML='';};
+  list.onclick=e=>{const b=e.target.closest('.ar');if(!b)return;const li=b.parentNode;clear();
+    if(+b.dataset.d<0&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);
+    else if(+b.dataset.d>0&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li);};
+  let drag=null;
+  list.onpointerdown=e=>{if(e.target.closest('.ar'))return;const li=e.target.closest('li');if(!li)return;drag=li;li.classList.add('drag');clear();e.preventDefault();};
+  const move=e=>{if(!drag)return;const y=e.clientY;const after=$$('li',list).filter(x=>x!==drag).find(x=>{const r=x.getBoundingClientRect();return y<r.top+r.height/2;});
+    if(after){if(drag.nextElementSibling!==after)list.insertBefore(drag,after);}else if(list.lastElementChild!==drag)list.appendChild(drag);
+    if(y<90)window.scrollBy(0,-12);else if(y>innerHeight-70)window.scrollBy(0,12);};
+  const up=()=>{if(drag){drag.classList.remove('drag');drag=null;}};
+  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  onLeave(()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);});
+  $('#ck',el).onclick=()=>{let n=0;$$('li',list).forEach((li,i)=>{const ok=li.dataset.id===correct[i];if(ok)n++;li.classList.toggle('ok',ok);li.classList.toggle('no',!ok);});
+    $('#sf',el).innerHTML=n===8?'<div class="tip"><b>Luar biasa!</b> Urutanmu tepat: pembuka, inti (langkah lalu ayunan), dan penutup.</div>':`<div class="warn"><b>${n} dari 8 kartu sudah tepat.</b> Kartu merah perlu dipindah. Ingat: pembuka di awal, langkah kaki sebelum ayunan, penutup di akhir.</div>`;};
+  $('#mx',el).onclick=()=>sorter(el);
+}
+/* ====== LATIHAN ====== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const prep=list=>list.map(q=>{if(!q.mix)return Object.assign({},q);const o=shuffle(q.o);return Object.assign({},q,{o,a:o.indexOf(q.o[q.a])});});
+function qFig(f){
+  if(!f)return '';
+  let p,ch;
+  if(f.set==='step'){const m=STEPS[f.key];p=m.frames[f.i].p;ch=m.ch;}else if(f.set==='arm'){const m=ARMS[f.key];p=m.frames[f.i].p;ch=m.ch;}else{p=COMBOS[f.key].frames[f.i][0];ch=COMBOS[f.key].ch;}
+  return `<div class="fig" style="max-width:220px;margin-inline:auto">${still(p,ch,{yaw:f.yaw})}</div>`;
+}
+const qType=q=>q.type==='bs'?'Benar / Salah':q.type==='sit'?'Penalaran situasi':'Pilihan ganda';
+const message=s=>s>=90?'Luar biasa! Pemahamanmu sangat baik. 🌟':s>=70?'Bagus sekali! Sedikit lagi sempurna. 💪':s>=50?'Sudah cukup baik. Baca lagi bagian yang belum paham, ya.':'Jangan menyerah! Pelajari materi dan simulasi lagi, lalu coba ulang.';
+function quizSec(el,m){
+  let S_=sessions[m]||(sessions[m]={list:prep(QUIZ[m]),i:0,ans:[],sel:null,end:false});
+  const draw=()=>{
+    const s=S_,n=s.list.length;
+    if(s.end){
+      const right=s.list.filter((q,i)=>s.ans[i]===q.a).length;
+      el.innerHTML=`<div class="card center" style="text-align:center"><h2>Hasil Latihan Pertemuan ${m+1}</h2><div class="score">${right*10}</div><p>dari 100</p><p>Benar: <b style="color:var(--green)">${right}</b> &nbsp;·&nbsp; Salah: <b style="color:var(--red)">${n-right}</b></p><p>${message(right*10)}</p><div class="row center"><button class="btn org" id="again">ULANGI LATIHAN</button><button class="btn" id="mat">KEMBALI KE MATERI</button></div></div>`;
+      $('#again',el).onclick=()=>{S_=sessions[m]={list:prep(QUIZ[m]),i:0,ans:[],sel:null,end:false};draw();};
+      $('#mat',el).onclick=()=>meeting(m,2);return;
+    }
+    const q=s.list[s.i],locked=s.ans[s.i]!==undefined,pick=locked?s.ans[s.i]:s.sel;
+    el.innerHTML=`<h2>Latihan · Soal ${s.i+1} dari ${n}</h2><div class="dots">${s.list.map((x,i)=>`<span class="${s.ans[i]!==undefined?(s.ans[i]===x.a?'ok':'no'):''} ${i===s.i?'cur':''}">${i+1}</span>`).join('')}</div>
+    <div class="card"><span class="tag">${qType(q)} · ${q.l||'Sedang'}</span><p style="margin-top:10px"><b>${q.q}</b></p>${qFig(q.fg)}
+    ${q.o.map((o,j)=>`<button class="opt ${locked?(j===q.a?'ok':j===pick?'no':''):(j===pick?'sel':'')}" data-j="${j}" ${locked?'disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}
+    ${locked?`<div class="${pick===q.a?'tip':'warn'}" aria-live="polite"><b>${pick===q.a?'✔ Benar!':'✘ Belum tepat. Jawaban yang benar: '+'ABCD'[q.a]+'.'}</b><br>${q.e}</div><button class="btn" id="nx">${s.i<n-1?'SOAL BERIKUTNYA ▶':'LIHAT HASIL'}</button>`:`<button class="btn green" id="ok" ${pick===null?'disabled':''}>KONFIRMASI JAWABAN</button>`}</div>`;
+    if(!locked){
+      $$('[data-j]',el).forEach(b=>b.onclick=()=>{s.sel=+b.dataset.j;$$('[data-j]',el).forEach(x=>x.classList.toggle('sel',x===b));$('#ok',el).disabled=false;});
+      $('#ok',el).onclick=()=>{if(s.sel===null)return;s.ans[s.i]=s.sel;s.sel=null;draw();};
+    }else $('#nx',el).onclick=()=>{
+      if(s.i<n-1){s.i++;draw();}
+      else{s.end=true;store.quiz[m]=s.list.filter((x,i)=>s.ans[i]===x.a).length*10;store.done[m]=1;save();draw();}
+    };
+  };
+  draw();
+}
+function sumSec(el,m){
+  el.innerHTML=`<div class="card"><h2>Rangkuman Pertemuan ${m+1}</h2>${ul(MEET[m].sum)}<div class="fig" style="max-width:220px;margin-inline:auto">${MEET[m].thumb()}</div>${store.done[m]?'<p class="done center">✔ Pertemuan ini sudah selesai.</p>':'<div class="warn">Kerjakan 10 soal latihan agar pertemuan ini tercatat selesai.</div><button class="btn sm" id="toq">Ke Latihan</button>'}${m===3?'<button class="btn org sm" id="sb" style="margin-left:8px">Rangkuman Bab 6</button>':''}</div>`;
+  const a=$('#toq',el);if(a)a.onclick=()=>meeting(m,5);
+  const b=$('#sb',el);if(b)b.onclick=summary;
+}
+function summary(){
+  leave();
+  const items=[['Konsep','Gerak mengikuti irama dengan unsur irama, kelentukan, kontinuitas, koordinasi, dan keseimbangan.',ARMS.dua.frames[2].p,'budi'],
+  ['Langkah kaki','Biasa (saling melewati), rapat (merapat), keseimbangan (ke samping lalu jinjit di belakang).',STEPS.balanspas.frames[2].p,'rani'],
+  ['Ayunan lengan','Satu lengan, dua lengan, dan silang. Bahu rileks, gerakan mengalir.',ARMS.silang.frames[2].p,'sari'],
+  ['Kombinasi & irama','Gabungkan kaki dan lengan dalam hitungan 1–8. Latih dari tempo lambat ke cepat.',COMBOS[1].frames[0][0],'doni'],
+  ['Senam kelompok','Pembuka, inti, penutup. Atur formasi, sepakati aba-aba, dan saling membantu.',ROUTINE[0].f[3],'budi'],
+  ['Keselamatan','Pemanasan, lantai aman, jaga jarak, pendinginan, dan lapor guru jika sakit.',P({ra:A.side,la:A.side}),'sari']];
+  shell(`<h2 style="margin-top:14px">Rangkuman BAB 6</h2><div class="grid2">${items.map(x=>`<div class="card" style="margin:0"><div class="fig" style="max-width:190px;margin-inline:auto">${still(x[2],x[3])}</div><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}</div><div class="row center" style="margin-top:16px"><button class="btn" data-home>KEMBALI KE BERANDA</button></div>`,homeBtn);
+}
+/* ====== ASESMEN SUMATIF ====== */
+let ex=null;
+function exam(){
+  leave();if(!ex||ex.end)ex={list:prep(EXAM),i:0,ans:Array(EXAM.length).fill(null),end:false};
+  const draw=()=>{
+    const q=ex.list[ex.i],n=ex.list.length,filled=ex.ans.filter(a=>a!==null).length;
+    shell(`<h2 style="margin-top:14px">Asesmen Sumatif · Soal ${ex.i+1} dari ${n}</h2><p>Terjawab ${filled}/${n}. Jawaban masih bisa diubah sebelum dikumpulkan.</p>
+    <div class="dots">${ex.ans.map((a,i)=>`<button class="${a!==null?'fill':''} ${i===ex.i?'cur':''}" data-g="${i}" aria-label="Soal ${i+1}">${i+1}</button>`).join('')}</div>
+    <div class="card"><span class="tag">${qType(q)}</span><p style="margin-top:10px"><b>${q.q}</b></p>${qFig(q.fg)}${q.o.map((o,j)=>`<button class="opt ${ex.ans[ex.i]===j?'sel':''}" data-j="${j}"><b>${'ABCD'[j]}</b><span>${o}</span></button>`).join('')}</div>
+    <div class="nav"><button class="btn ghost" id="p" ${ex.i?'':'disabled'}>◀ SEBELUMNYA</button>${ex.i<n-1?'<button class="btn" id="n">SELANJUTNYA ▶</button>':''}</div>
+    <div class="row center" style="margin-top:14px"><button class="btn green" id="fin">KUMPULKAN ASESMEN</button></div>`,homeBtn);
+    const y=()=>draw();
+    $$('[data-g]').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.g;y();});
+    $$('[data-j]').forEach(b=>b.onclick=()=>{const top=scrollY;ex.ans[ex.i]=+b.dataset.j;draw();scrollTo(0,top);});
+    $('#p').onclick=()=>{ex.i--;y();};
+    const nx=$('#n');if(nx)nx.onclick=()=>{ex.i++;y();};
+    $('#fin').onclick=()=>{
+      const left=ex.ans.filter(a=>a===null).length;
+      if(left){const d=ex.ans.indexOf(null);modal('Masih ada soal kosong',`${left} soal belum dijawab. Jawab semua soal dahulu, ya.`,'Ke soal kosong',()=>{ex.i=d;draw();});}
+      else modal('Kumpulkan jawaban?','Setelah dikumpulkan, jawaban tidak bisa diubah.','Kumpulkan',()=>{ex.end=true;store.exam=ex.list.filter((q,i)=>ex.ans[i]===q.a).length*5;save();result();});
+    };
+  };
+  draw();
+}
+function result(){
+  leave();
+  const right=ex.list.filter((q,i)=>ex.ans[i]===q.a).length,score=right*5;
+  shell(`<div class="card" style="text-align:center;margin-top:14px"><h2>Hasil Asesmen Sumatif</h2><div class="score">${score}</div><p>dari 100 · Benar <b>${right}</b> · Salah <b>${ex.list.length-right}</b></p><p>${message(score)}</p><div class="row center"><button class="btn org" id="again">ULANGI ASESMEN</button><button class="btn" data-home>KE BERANDA</button></div></div>
+  <h2>Pembahasan</h2>${ex.list.map((q,i)=>{const ok=ex.ans[i]===q.a;return `<div class="card"><p><b>${i+1}. ${q.q}</b></p>${qFig(q.fg)}<p>Jawabanmu: ${'ABCD'[ex.ans[i]]}. ${q.o[ex.ans[i]]} ${ok?'✔':'✘'}</p><div class="${ok?'tip':'warn'}"><b>Kunci: ${'ABCD'[q.a]}. ${q.o[q.a]}</b><br>${q.e}</div></div>`;}).join('')}`,homeBtn);
+  $('#again').onclick=()=>exam();
+}
+cover();
+</script>
+</body>
+</html>
